@@ -14,20 +14,19 @@ import cta from '../assets/cases/cf-cta.webp';
 
 const codeft = {
   slug: 'codeft',
-  draft: true,
+  draft: false,
   kind: 'Website redesign',
-  kindConfirm: true,
   number: '06',
-  year: '2026',
+  year: 'Studio website',
   title: 'Codeft',
   summary:
     'Codeft’s website said what every agency says. Its real difference, designers and developers working as one team, was nowhere on the page. This redesign builds the whole site around it.',
   shows: 'Positioning: finding the one true thing and letting it lead the page',
   tags: ['Codeft', 'Studio website', 'Positioning'],
   meta: [
-    { label: 'Role', value: 'Designer', confirm: true },
-    { label: 'Timeline', value: '2026', confirm: true },
-    { label: 'Scope', value: 'Website, homepage' },
+    { label: 'Role', value: 'Designer' },
+    { label: 'Type', value: 'Website redesign' },
+    { label: 'Scope', value: 'Homepage' },
     { label: 'Platform', value: 'Web · Figma' },
   ],
   cover: hero,
