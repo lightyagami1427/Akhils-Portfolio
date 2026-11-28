@@ -45,11 +45,14 @@ import ydC1 from '../assets/cases/yd-c1.webp';
 import ydC2 from '../assets/cases/yd-c2.webp';
 import ydC3 from '../assets/cases/yd-c3.webp';
 import ydC4 from '../assets/cases/yd-c4.webp';
-// Multibagg.ai
-import mbC1 from '../assets/cases/mb-c1.webp';
-import mbC2 from '../assets/cases/mb-c2.webp';
-import mbC3 from '../assets/cases/mb-c3.webp';
-import mbC4 from '../assets/cases/mb-c4.webp';
+// Specter
+import project11 from '../assets/project11.webp';
+import project12 from '../assets/project12.webp';
+import project13 from '../assets/project13.webp';
+import project14 from '../assets/project14.webp';
+import project15 from '../assets/project15.webp';
+import project16 from '../assets/project16.webp';
+import project17 from '../assets/project17.webp';
 // Codeft
 import cfHero from '../assets/cases/cf-hero.webp';
 import cfAbout from '../assets/cases/cf-about.webp';
@@ -158,17 +161,17 @@ export const projects = [
     link: '#'
   },
   {
-    id: 8,
-    title: 'Multibagg.ai',
+    id: 1,
+    title: 'Specter',
     category: 'Product Design',
-    shortDescription: 'A stock market screen that answers “how’s the market?” first.',
-    description: 'A redesign of the Market screen in an AI stock research app.',
-    industry: 'Fintech',
-    tags: ['MOBILE APP', 'DATA DESIGN'],
-    year: '2026',
-    image: mbC1,
-    images: [mbC1, mbC2, mbC3, mbC4],
-    caseStudy: 'multibagg',
+    shortDescription: 'The first website for an AI deal-sourcing platform.',
+    description: 'Visual design for Specter’s first digital presence, built to turn investor curiosity into a pre-launch waitlist.',
+    industry: 'Product Hunt',
+    tags: ['UI DESIGN', 'UX RESEARCH', 'BRANDING'],
+    year: '2024',
+    image: project11,
+    images: [project11, project12, project13, project14, project15, project16, project17],
+    caseStudy: 'specter',
     link: '#'
   },
   {

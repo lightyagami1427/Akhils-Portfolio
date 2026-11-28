@@ -136,9 +136,9 @@ const HeroSection = ({ theme, toggleTheme, glasses, toggleGlasses, toggleHurry }
           </h1>
 
           {/* Who he is and what he designs, in one sentence */}
-          <p className="mt-6 lg:mt-8 max-w-[31rem] text-[19px] sm:text-[21px] leading-[1.4] text-secondary">
-            <span className="text-primary font-semibold">Akhil Nishtala</span> designs{' '}
-            <span className="text-primary font-semibold">AI, Web3 and 0→1 products</span>, from the first messy research
+          <p className="mt-6 lg:mt-8 max-w-[30rem] text-[16px] sm:text-[17px] leading-[1.6] text-secondary">
+            <span className="text-primary font-medium">Akhil Nishtala</span> designs{' '}
+            <span className="text-primary font-medium">AI, Web3 and 0→1 products</span>, from the first messy research
             to the last pixel of handoff, with the numbers to show for it.
           </p>
 
