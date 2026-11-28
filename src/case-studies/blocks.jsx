@@ -47,8 +47,8 @@ const EditorNote = ({ children }) => {
   return draft && children ? <Note>{children}</Note> : null;
 };
 
-const Mono = ({ children, className = '' }) => (
-  <span className={`font-mono text-[11px] font-medium uppercase tracking-[0.08em] ${className}`} style={{ fontFamily: 'ui-monospace, Menlo, Consolas, monospace' }}>
+const Mono = ({ children, className = '', style }) => (
+  <span className={`font-mono text-[11px] font-medium uppercase tracking-[0.08em] ${className}`} style={{ fontFamily: 'ui-monospace, Menlo, Consolas, monospace', ...style }}>
     {children}
   </span>
 );
@@ -135,6 +135,11 @@ const Cards = ({ items }) => (
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
     {items.map((item) => (
       <Card key={item.title} className="p-5">
+        {item.tag && (
+          <Mono className="mb-3 inline-block rounded px-1.5 py-0.5" style={{ backgroundColor: tint(item.tone || 'blue', 18) }}>
+            {item.tag}
+          </Mono>
+        )}
         <p className="text-[16px] font-semibold">{item.title}</p>
         <p className="mt-1.5 text-[14.5px] leading-relaxed text-secondary">{item.text}</p>
       </Card>
@@ -165,8 +170,9 @@ const Quote = ({ text }) => (
 
 /* ---------- Audiences ---------- */
 
-const Personas = ({ items }) => (
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+const Personas = ({ items, note }) => (
+  <div>
+  <div className={`grid grid-cols-1 ${items.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-3`}>
     {items.map((persona) => (
       <Card key={persona.name} className="overflow-hidden">
         <div className="px-5 pt-5 pb-4" style={{ backgroundColor: tint(persona.color, 16) }}>
@@ -175,14 +181,15 @@ const Personas = ({ items }) => (
             <p className="text-[17px] font-semibold">{persona.name}</p>
           </div>
           <p className="mt-0.5 text-[13.5px] text-secondary">{persona.who}</p>
-          <p className="mt-3 font-script text-[25px] leading-none">&ldquo;{persona.quote}&rdquo;</p>
+          {persona.quote && <p className="mt-3 font-script text-[25px] leading-none">&ldquo;{persona.quote}&rdquo;</p>}
+          {persona.line && <p className="mt-3 text-[15px] font-medium leading-snug">{persona.line}</p>}
         </div>
         <dl className="px-5 py-4 text-[14.5px] leading-relaxed">
-          {[
+          {(persona.rows || [
             ['Asks', persona.asks],
             ['Needs', persona.needs],
             ['Leaves', persona.leaves],
-          ].map(([label, value]) => (
+          ]).map(([label, value]) => (
             <div key={label} className="py-2 border-t border-line first:border-t-0">
               <dt><Mono className="text-secondary">{label}</Mono></dt>
               <dd className="mt-1">{value}</dd>
@@ -191,6 +198,8 @@ const Personas = ({ items }) => (
         </dl>
       </Card>
     ))}
+  </div>
+  {note && <Note>{note}</Note>}
   </div>
 );
 
@@ -724,6 +733,7 @@ const Impact = ({ items: allItems, note, noteConfirm = true }) => {
       {items.map((item, index) =>
         item.value ? (
           <div key={item.label} className="rounded-xl border border-line p-5" style={{ backgroundColor: tint(['green', 'blue', 'amber', 'violet'][index % 4], 16) }}>
+            {item.kind && <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.1em] text-secondary">{item.kind}</p>}
             <p className="heading text-[2.75rem]">{item.value}</p>
             <p className="mt-2 text-[15.5px] font-semibold">
               {item.label} {item.confirm && <Pin className="ml-1" />}
@@ -853,6 +863,326 @@ const FlowStates = ({ title, items, brand }) => {
   );
 };
 
+
+/* ---------- Story blocks (used by the newer case studies) ---------- */
+
+const DOT = { good: 'var(--color-green)', bad: 'var(--color-stamp)', none: 'var(--color-line)' };
+
+// "One house, four different answers": short quotes, each with where it appeared
+const QuoteCards = ({ items, note }) => (
+  <div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {items.map((item) => (
+        <Card key={item.quote} className="p-5 sm:p-6">
+          <p className="heading text-[1.6rem] sm:text-[1.9rem] leading-[1.08]">&ldquo;{item.quote}&rdquo;</p>
+          <p className="mt-3 text-[13.5px] font-semibold text-secondary">{item.where}</p>
+        </Card>
+      ))}
+    </div>
+    {note && <Note>{note}</Note>}
+  </div>
+);
+
+// Current-state journey map: stages across, a feeling curve, pain points and opportunities
+const Journey = ({ stages, note }) => {
+  const width = 100 / stages.length;
+  const points = stages.map((stage, index) => [index * width + width / 2, 90 - stage.feeling * 18]);
+  const path = points.map(([x, y], index) => `${index ? 'L' : 'M'}${x} ${y}`).join(' ');
+  const rowLabel = 'text-[12px] font-bold uppercase tracking-[0.1em] text-secondary';
+  return (
+    <Card className="overflow-x-auto">
+      <div className="min-w-[860px] p-5 sm:p-6">
+        <div className="grid" style={{ gridTemplateColumns: `8rem repeat(${stages.length}, 1fr)` }}>
+          <span />
+          {stages.map((stage, index) => (
+            <div key={stage.name} className="px-2 pb-3">
+              <Mono className="text-accent">Stage {index + 1}</Mono>
+              <p className="mt-1 text-[15px] font-semibold">{stage.name}</p>
+            </div>
+          ))}
+
+          <span className={`${rowLabel} py-3 border-t border-line`}>Doing</span>
+          {stages.map((stage) => (
+            <p key={stage.name} className="px-2 py-3 border-t border-line text-[13.5px] leading-snug">{stage.doing}</p>
+          ))}
+
+          <span className={`${rowLabel} py-3 border-t border-line`}>Thinking<span className="block normal-case tracking-normal font-normal">assumed</span></span>
+          {stages.map((stage) => (
+            <p key={stage.name} className="px-2 py-3 border-t border-line text-[13.5px] leading-snug italic text-secondary">&ldquo;{stage.thinking}&rdquo;</p>
+          ))}
+
+          <span className={`${rowLabel} py-3 border-t border-line`}>Feeling<span className="block normal-case tracking-normal font-normal">assumed</span></span>
+          <div className="relative border-t border-line" style={{ gridColumn: `span ${stages.length}` }}>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="block h-28 w-full" aria-hidden="true">
+              <line x1="0" y1="50" x2="100" y2="50" stroke="var(--color-line)" strokeDasharray="1.5 1.5" vectorEffect="non-scaling-stroke" />
+              <path d={path} fill="none" stroke="var(--color-primary)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            </svg>
+            {points.map(([x, y], index) => (
+              <span key={stages[index].name} className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style={{ left: `${x}%`, top: `${(y / 100) * 112}px` }}>
+                <span className="h-3 w-3 rounded-full border-2 border-primary" style={{ backgroundColor: stages[index].feeling <= 1 ? 'var(--color-stamp)' : 'var(--color-surface)' }} />
+                <span className="mt-1 rounded bg-surface px-1 text-[11.5px] font-medium text-secondary whitespace-nowrap">{stages[index].mood}</span>
+              </span>
+            ))}
+          </div>
+
+          <span className={`${rowLabel} py-3 border-t border-line`}>Pain points<span className="block normal-case tracking-normal font-normal">observed</span></span>
+          {stages.map((stage) => (
+            <div key={stage.name} className="px-2 py-3 border-t border-line flex flex-col gap-1.5">
+              {stage.pains.map((pain) => (
+                <span key={pain} className="rounded-md px-2 py-1.5 text-[12.5px] leading-snug" style={{ backgroundColor: tint('red', 14) }}>{pain}</span>
+              ))}
+            </div>
+          ))}
+
+          <span className={`${rowLabel} py-3 border-t border-line`}>Opportunities</span>
+          {stages.map((stage) => (
+            <div key={stage.name} className="px-2 py-3 border-t border-line flex flex-col gap-1.5">
+              {stage.opportunities.map((opportunity) => (
+                <span key={opportunity} className="rounded-md px-2 py-1.5 text-[12.5px] leading-snug" style={{ backgroundColor: tint('green', 16) }}>{opportunity}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+        {note && <Note>{note}</Note>}
+      </div>
+    </Card>
+  );
+};
+
+// Comparison grid: rows of products, columns of questions, each cell a short answer with a status dot
+const Matrix = ({ columns, rows, legend, note }) => (
+  <Card className="overflow-x-auto">
+    <table className="w-full min-w-[880px] text-[13.5px]">
+      <thead>
+        <tr className="text-left align-bottom">
+          {columns.map((column) => (
+            <th key={column} className="p-3.5 font-semibold text-secondary text-[12.5px] leading-snug">{column}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.name} className="border-t border-line align-top" style={row.highlight ? { backgroundColor: tint(row.highlight, 12) } : undefined}>
+            <td className="p-3.5">
+              <span className="font-semibold">{row.name}</span>
+              {row.sub && <span className="block text-[12px] text-secondary">{row.sub}</span>}
+            </td>
+            {row.cells.map((cell, index) => (
+              <td key={index} className="p-3.5 leading-snug">
+                {cell.tone && <span className="mr-1.5 inline-block h-2 w-2 rounded-full align-middle" style={{ backgroundColor: DOT[cell.tone] }} aria-hidden="true" />}
+                {cell.text}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {legend && (
+      <p className="px-4 pt-1 text-[12.5px] text-secondary flex flex-wrap gap-x-5 gap-y-1">
+        {legend.map(([tone, label]) => (
+          <span key={label} className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: DOT[tone] }} />{label}</span>
+        ))}
+      </p>
+    )}
+    {note && <p className="px-4 pb-4 pt-2 text-[12.5px] leading-relaxed text-secondary">{note}</p>}
+  </Card>
+);
+
+// Before vs after, row by row (numbers or short text)
+const Metrics = ({ rows, beforeLabel = 'Before', afterLabel = 'After', note }) => (
+  <Card className="overflow-hidden">
+    <table className="w-full text-[15px]">
+      <thead>
+        <tr className="text-left">
+          <th className="p-4 font-medium text-secondary w-[38%]"><span className="sr-only">Measure</span></th>
+          <th className="p-4 font-semibold text-secondary">{beforeLabel}</th>
+          <th className="p-4 font-semibold" style={{ backgroundColor: tint('green', 12) }}>{afterLabel}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.label} className="border-t border-line align-top">
+            <td className="p-4 font-medium">{row.label}</td>
+            <td className="p-4 text-secondary">{row.before}</td>
+            <td className="p-4 font-semibold" style={{ backgroundColor: tint('green', 12) }}>{row.after}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {note && <p className="px-4 pb-4 text-[12.5px] leading-relaxed text-secondary">{note}</p>}
+  </Card>
+);
+
+// Real screens in a row. Phones scroll sideways; desktop screens stack in a grid.
+const Gallery = ({ items, kind = 'phone', note, background }) => (
+  <div>
+    <div
+      className={`rounded-2xl ${kind === 'phone' ? 'flex gap-4 overflow-x-auto no-scrollbar p-4 sm:p-6' : 'grid grid-cols-1 md:grid-cols-2 gap-4 p-4 sm:p-6'}`}
+      style={{ backgroundColor: background || 'var(--color-card)' }}
+      tabIndex={kind === 'phone' ? 0 : undefined}
+      aria-label={kind === 'phone' ? 'Screens, scroll sideways' : undefined}
+    >
+      {items.map((item) => (
+        <figure key={item.title} className={kind === 'phone' ? 'shrink-0 w-[min(250px,70vw)]' : ''}>
+          <div className={`overflow-hidden rounded-[18px] border border-line bg-surface ${item.tall ? 'max-h-[540px] overflow-y-auto' : ''}`} tabIndex={item.tall ? 0 : undefined}>
+            <img src={item.image} alt={item.alt || item.title} loading="lazy" className="block w-full h-auto" />
+          </div>
+          <figcaption className="mt-3">
+            <span className="block text-[14.5px] font-semibold">{item.title}</span>
+            {item.text && <span className="mt-0.5 block text-[13.5px] leading-snug text-secondary">{item.text}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    {note && <Note>{note}</Note>}
+  </div>
+);
+
+// Before and after crops of the same part of a screen, with what changed
+const Compare = ({ items, background = '#0a0c12' }) => (
+  <div className="flex flex-col gap-5">
+    {items.map((item, index) => (
+      <Card key={item.title} className="overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-center">
+            <Mono className="text-secondary">Change {String(index + 1).padStart(2, '0')}</Mono>
+            <h3 className="heading mt-2 text-[1.75rem]">{item.title}</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-secondary">{item.text}</p>
+          </div>
+          <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-5 p-4 sm:p-6 items-start" style={{ backgroundColor: background }}>
+            {[['Before', item.before], ['After', item.after]].map(([label, image]) => (
+              <figure key={label}>
+                <figcaption className="mb-2 text-[12.5px] font-semibold text-white/80">{label}</figcaption>
+                <img src={image} alt={`${label}: ${item.title}`} loading="lazy" className="block w-full h-auto rounded-xl border border-white/10" />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </Card>
+    ))}
+  </div>
+);
+
+// Steps before vs after, as two lanes
+const Lane = ({ label, steps, tone }) => (
+  <div>
+    <p className="text-[13px] font-semibold text-secondary">{label}</p>
+    <ol className="mt-2.5 flex flex-wrap items-stretch gap-2">
+      {steps.map((step, index) => (
+        <li key={step.title} className="flex items-center gap-2">
+          <span className="rounded-xl border border-line px-3 py-2.5 min-w-[7.5rem]" style={{ backgroundColor: tint(tone, step.optional ? 6 : 14) }}>
+            <span className="block text-[11.5px] font-semibold text-secondary">{step.label || (step.optional ? 'Optional' : `Screen ${index + 1}`)}</span>
+            <span className="block text-[14px] font-semibold leading-snug">{step.title}</span>
+            {step.text && <span className="block text-[12px] leading-snug text-secondary">{step.text}</span>}
+          </span>
+          {index < steps.length - 1 && <span className="text-secondary" aria-hidden="true">→</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+);
+
+const FlowCompare = ({ before, after, beforeLabel, afterLabel, note }) => {
+  return (
+    <Card className="p-5 sm:p-6 flex flex-col gap-6">
+      <Lane label={beforeLabel} steps={before} tone="red" />
+      <Lane label={afterLabel} steps={after} tone="green" />
+      {note && <p className="text-[12.5px] leading-relaxed text-secondary">{note}</p>}
+    </Card>
+  );
+};
+
+// Usability issues by severity, with the high ones listed
+const Severity = ({ counts, items, note }) => {
+  const total = counts.reduce((sum, [, value]) => sum + value, 0);
+  const shades = ['var(--color-stamp)', 'var(--color-orange)', 'var(--color-line)'];
+  return (
+    <Card className="p-5 sm:p-6">
+      <div className="flex h-10 overflow-hidden rounded-lg">
+        {counts.map(([label, value], index) => (
+          <span key={label} className="flex items-center px-3 text-[13px] font-semibold whitespace-nowrap" style={{ width: `${(value / total) * 100}%`, backgroundColor: shades[index], color: index < 2 ? '#fff' : 'var(--color-primary)' }}>
+            {value} {label}
+          </span>
+        ))}
+      </div>
+      <p className="mt-6 text-[12px] font-bold uppercase tracking-[0.1em] text-secondary">High severity</p>
+      <ul className="mt-2">
+        {items.map((item) => (
+          <li key={item.text} className="flex items-start gap-3 py-3 border-t border-line first:border-t-0">
+            <span className="shrink-0 rounded-md bg-card px-2 py-0.5 text-[12px] font-semibold">{item.area}</span>
+            <span className="text-[15px] leading-snug">{item.text}</span>
+          </li>
+        ))}
+      </ul>
+      {note && <Note>{note}</Note>}
+    </Card>
+  );
+};
+
+// Insight, the evidence behind it, and the question it became
+const Insights = ({ items }) => (
+  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+    {items.map((item, index) => (
+      <Card key={item.title} className={`p-5 flex flex-col ${index === 0 ? 'text-white border-transparent' : ''}`} style={index === 0 ? { backgroundColor: '#2d2357' } : undefined}>
+        <span className={`h-7 w-7 rounded-full flex items-center justify-center text-[13px] font-bold ${index === 0 ? 'bg-[#ffd23f] text-black' : 'bg-primary text-background'}`}>{index + 1}</span>
+        <p className="mt-4 text-[17px] font-semibold leading-snug">{item.title}</p>
+        <p className={`mt-2 text-[13.5px] leading-relaxed ${index === 0 ? 'text-white/75' : 'text-secondary'}`}>{item.evidence}</p>
+        <p className={`mt-auto pt-4 text-[11.5px] font-bold uppercase tracking-[0.1em] ${index === 0 ? 'text-[#ffd23f]' : 'text-secondary'}`}>How might we</p>
+        <p className="mt-1 text-[14.5px] leading-snug">{item.hmw}</p>
+      </Card>
+    ))}
+  </div>
+);
+
+// A plain, honest table (methods, decisions)
+const DataTable = ({ columns, rows, note, emphasis = [] }) => (
+  <Card className="overflow-x-auto">
+    <table className="w-full min-w-[640px] text-[14px]">
+      <thead>
+        <tr className="text-left">
+          {columns.map((column) => (
+            <th key={column} className="p-3.5 text-[12.5px] font-semibold text-secondary">{column}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, rowIndex) => (
+          <tr key={rowIndex} className="border-t border-line align-top">
+            {row.map((cell, index) => (
+              <td key={index} className={`p-3.5 leading-snug ${emphasis.includes(index) ? 'font-semibold' : index > 0 ? 'text-secondary' : 'font-medium'}`}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {note && <p className="px-4 pb-4 pt-1 text-[12.5px] leading-relaxed text-secondary">{note}</p>}
+  </Card>
+);
+
+// Copy before vs after, quoted
+const CopyCompare = ({ rows, beforeLabel, afterLabel }) => (
+  <Card className="overflow-x-auto">
+    <table className="w-full min-w-[640px] text-[14.5px]">
+      <thead>
+        <tr className="text-left">
+          <th className="p-4 w-[18%]"><span className="sr-only">Part of the page</span></th>
+          <th className="p-4 text-[12.5px] font-semibold text-secondary">{beforeLabel}</th>
+          <th className="p-4 text-[12.5px] font-semibold" style={{ backgroundColor: tint('green', 12) }}>{afterLabel}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.label} className="border-t border-line align-top">
+            <td className="p-4 font-semibold">{row.label}</td>
+            <td className="p-4 text-secondary leading-snug">{row.before}</td>
+            <td className="p-4 leading-snug font-medium" style={{ backgroundColor: tint('green', 12) }}>{row.after}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Card>
+);
+
 const BLOCKS = {
   stats: Stats,
   findings: Findings,
@@ -875,6 +1205,17 @@ const BLOCKS = {
   timeline: Timeline,
   impact: Impact,
   flowStates: FlowStates,
+  quoteCards: QuoteCards,
+  journey: Journey,
+  matrix: Matrix,
+  metrics: Metrics,
+  gallery: Gallery,
+  compare: Compare,
+  flowCompare: FlowCompare,
+  severity: Severity,
+  insights: Insights,
+  table: DataTable,
+  copyCompare: CopyCompare,
 };
 
 export const Block = ({ block }) => {

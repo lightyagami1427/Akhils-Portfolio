@@ -14,7 +14,7 @@ const ResultsSection = () => (
         <h2 data-spec="Heading" className="heading text-[clamp(2.5rem,6vw,4.75rem)] max-w-[14ch]">
           Screens are nice. Results are nicer.
         </h2>
-        <p className="text-[15.5px] text-secondary pb-2 max-w-[22rem]">From real launches. Each number has a full case study behind it.</p>
+        <p className="text-[15.5px] text-secondary pb-2 max-w-[22rem]">Launch results and design results, each labelled. Every number has a full case study behind it.</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {highlights.map((item) => (

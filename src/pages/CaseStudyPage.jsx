@@ -101,8 +101,14 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
 
           {/* Opening */}
           <div className="max-w-[960px]">
-            <p className="text-[13px] font-semibold text-secondary">
-              Case {study.number} · {study.year}
+            <p className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-secondary">
+              <span>Case {study.number} · {study.year}</span>
+              {study.kind && (
+                <span className="rounded-full border border-line px-2.5 py-0.5 text-primary">
+                  {study.kind}
+                  {study.kindConfirm && <Pin className="ml-1.5" />}
+                </span>
+              )}
             </p>
             <h1 data-spec="Display" className="display mt-3 text-[clamp(3.5rem,11vw,8.5rem)]">{study.title}</h1>
             <p className="mt-6 text-[20px] sm:text-[24px] leading-snug font-medium max-w-[44rem]">{study.summary}</p>
@@ -132,7 +138,7 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
           <figure className="mt-10">
             <div className="mb-2 flex justify-between text-[13px] font-medium text-secondary">
               <span>{study.coverLabel}</span>
-              <span>Shipped</span>
+              <span>{study.kind === 'Client work' ? 'Shipped' : 'Final design'}</span>
             </div>
             <div className="overflow-hidden rounded-lg border border-line bg-black">
               <img src={study.cover} alt={`${study.title} homepage`} className="w-full h-auto" />

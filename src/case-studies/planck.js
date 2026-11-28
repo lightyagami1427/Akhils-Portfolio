@@ -17,7 +17,8 @@ import about from '../assets/project25.webp';
 const planck = {
   slug: 'planck',
   draft: false,
-  number: '01',
+  number: '05',
+  kind: 'Client work',
   year: '2024',
   title: 'Planck Network',
   summary:

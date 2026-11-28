@@ -11,9 +11,9 @@ export const resultsOf = (slug) =>
 // The numbers shown on the home page, taken straight from the case studies so they never disagree
 const PICKS = [
   { slug: 'brightcode', index: 1 },
-  { slug: 'joynt', index: 0 },
-  { slug: 'podtoposts', index: 0 },
-  { slug: 'brightcode', index: 0 },
+  { slug: 'rentesy', index: 0 },
+  { slug: 'yourdost', index: 0 },
+  { slug: 'multibagg', index: 0 },
 ];
 
 export const highlights = PICKS.map(({ slug, index }) => ({ slug, study: caseStudies[slug], ...resultsOf(slug)[index] })).filter(

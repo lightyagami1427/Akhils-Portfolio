@@ -10,6 +10,7 @@ const ResultCard = ({ item, compact = false }) => (
     className="group flex flex-col justify-between rounded-2xl border border-line bg-surface p-5 sm:p-6 hover:border-primary transition-colors"
   >
     <span>
+      <span className="mb-3 inline-block rounded-md bg-card px-2 py-0.5 text-[11.5px] font-semibold text-secondary">{item.kind || 'Launch result'}</span>
       <span className={`display block ${compact ? 'text-[3rem]' : 'text-[clamp(3.25rem,6vw,4.75rem)]'}`}>{item.value}</span>
       <span className="mt-3 block text-[16px] font-semibold leading-snug">{item.label}</span>
       {!compact && item.text && <span className="mt-1 block text-[14px] leading-relaxed text-secondary">{item.text}</span>}

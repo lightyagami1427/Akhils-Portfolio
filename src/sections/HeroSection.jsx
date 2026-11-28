@@ -37,7 +37,7 @@ const REVIEWERS = [
     color: 'var(--color-orange)',
     from: { x: -120, y: 160 },
     delay: 2.9,
-    position: 'left-[43%] top-[64%]',
+    position: 'left-[50%] top-[71%]',
   },
 ];
 
@@ -127,10 +127,7 @@ const HeroSection = ({ theme, toggleTheme, glasses, toggleGlasses, toggleHurry }
               Hi {company} team, this one’s for you.
             </p>
           )}
-          <p className="mb-4 text-[14px] sm:text-[15px] font-semibold text-secondary">
-            Product designer for AI, Web3 and 0→1 products
-          </p>
-          <h1 data-spec="Display" className="display text-primary text-[clamp(4rem,21vw,8.5rem)] lg:text-[clamp(7rem,12.2vw,12.5rem)]">
+          <h1 data-spec="Display" className="display text-primary text-[clamp(3.5rem,17vw,6.5rem)] lg:text-[clamp(5.5rem,8.6vw,9rem)]">
             Seriously
             <br />
             a good
@@ -138,20 +135,27 @@ const HeroSection = ({ theme, toggleTheme, glasses, toggleGlasses, toggleHurry }
             designer.
           </h1>
 
-          <p className="mt-7 lg:mt-9 max-w-[30rem] text-[17px] sm:text-[19px] leading-[1.45] text-secondary">
-            <span className="text-primary font-medium">Akhil Nishtala</span> takes products from research to handoff, and has the numbers to show for it.
-            Based in India, working globally. Designing at{' '}
-            <span className="inline-flex items-baseline gap-1.5 text-primary font-medium whitespace-nowrap">
-              <span className="relative flex h-2 w-2 self-center" aria-hidden="true">
+          {/* Who he is and what he designs, in one sentence */}
+          <p className="mt-6 lg:mt-8 max-w-[31rem] text-[19px] sm:text-[21px] leading-[1.4] text-secondary">
+            <span className="text-primary font-semibold">Akhil Nishtala</span> designs{' '}
+            <span className="text-primary font-semibold">AI, Web3 and 0→1 products</span>, from the first messy research
+            to the last pixel of handoff, with the numbers to show for it.
+          </p>
+
+          {/* Where he is right now */}
+          <ul className="mt-5 flex flex-wrap gap-2 text-[13.5px] font-medium text-primary">
+            <li className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 motion-safe:animate-ping"></span>
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
               </span>
-              Flyingduck
-            </span>{' '}
-            and open to freelance.
-          </p>
+              Designing at Flyingduck
+            </li>
+            <li className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5">India, working globally</li>
+            <li className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5">Open to freelance</li>
+          </ul>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#work"
               className="h-12 px-6 rounded-xl bg-primary text-background text-[15px] font-semibold inline-flex items-center gap-2 hover:opacity-85 transition-opacity"

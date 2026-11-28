@@ -24,7 +24,8 @@ const brand = {
 const brightcode = {
   slug: 'brightcode',
   draft: false,
-  number: '02',
+  number: '03',
+  kind: 'Client work',
   year: '2025',
   title: 'BrightCode Agency',
   summary:
@@ -421,9 +422,9 @@ const brightcode = {
           type: 'impact',
           noteConfirm: false,
           items: [
-            { value: '4–5', label: 'New projects', text: 'Signed within two months of the new site going live.' },
-            { value: '+23%', label: 'Calls scheduled', text: 'More discovery calls booked through the site.' },
-            { value: 'High', label: 'Client retention', text: 'Existing clients stayed on after the relaunch.', confirm: true },
+            { value: '4–5', label: 'New projects', text: 'Signed within two months of the new site going live.', kind: 'Launch result' },
+            { value: '+23%', label: 'Calls scheduled', text: 'More discovery calls booked through the site.', kind: 'Launch result' },
+            { value: 'High', label: 'Client retention', text: 'Existing clients stayed on after the relaunch.', confirm: true, kind: 'Launch result' },
           ],
           note: 'Retention has no figure yet. Add one if BrightCode tracked it, or keep it as a quote from the founders.',
         },

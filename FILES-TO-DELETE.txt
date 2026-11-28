@@ -1,0 +1,75 @@
+FILES TO DELETE FROM YOUR GITHUB REPO
+=====================================
+These are old files the site no longer uses. Unzipping the update on top of
+your folder will NOT remove them, so delete them (GitHub Desktop does it for
+you automatically if you replace the folder contents, see README > Deploy).
+
+src/assets/Frame 10.png
+src/assets/OddsmasterLLP.png
+src/assets/avatar.png
+src/assets/avatar_headphones.png
+src/assets/dribbble.png
+src/assets/hero1.jpg
+src/assets/hero2.jpg
+src/assets/hero3.jpg
+src/assets/hero4.jpg
+src/assets/hero5.jpg
+src/assets/hero6.jpg
+src/assets/hero7.jpg
+src/assets/instagram.png
+src/assets/linkedin.png
+src/assets/project11.png
+src/assets/project11.webp
+src/assets/project12.png
+src/assets/project12.webp
+src/assets/project13.png
+src/assets/project13.webp
+src/assets/project14.png
+src/assets/project14.webp
+src/assets/project15.png
+src/assets/project15.webp
+src/assets/project16.png
+src/assets/project16.webp
+src/assets/project17.png
+src/assets/project17.webp
+src/assets/project21.png
+src/assets/project22.png
+src/assets/project23.png
+src/assets/project24.png
+src/assets/project25.png
+src/assets/project31.png
+src/assets/project31.webp
+src/assets/project32.png
+src/assets/project32.webp
+src/assets/project33.png
+src/assets/project33.webp
+src/assets/project34.png
+src/assets/project34.webp
+src/assets/project35.png
+src/assets/project35.webp
+src/assets/project36.png
+src/assets/project36.webp
+src/assets/project37.png
+src/assets/project37.webp
+src/assets/project41.png
+src/assets/project41.webp
+src/assets/project42.png
+src/assets/project42.webp
+src/assets/project43.png
+src/assets/project43.webp
+src/assets/project44.png
+src/assets/project44.webp
+src/assets/project45.png
+src/assets/project45.webp
+src/assets/project46.png
+src/assets/project46.webp
+src/assets/project47.png
+src/assets/project48.png
+src/assets/project49.png
+src/assets/project50.png
+src/assets/project51.png
+src/case-studies/joynt.js
+src/case-studies/podtoposts.js
+src/case-studies/specter.js
+
+Also delete the dist/ folder if it is in your repo (it is build output; Vercel makes its own).
