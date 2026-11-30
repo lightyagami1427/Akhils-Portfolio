@@ -53,6 +53,27 @@ import project14 from '../assets/project14.webp';
 import project15 from '../assets/project15.webp';
 import project16 from '../assets/project16.webp';
 import project17 from '../assets/project17.webp';
+// Podtoposts
+import project31 from '../assets/project31.webp';
+import project32 from '../assets/project32.webp';
+import project33 from '../assets/project33.webp';
+import project34 from '../assets/project34.webp';
+import project35 from '../assets/project35.webp';
+import project36 from '../assets/project36.webp';
+import project37 from '../assets/project37.webp';
+// Joynt Delivery
+import project41 from '../assets/project41.webp';
+import project42 from '../assets/project42.webp';
+import project43 from '../assets/project43.webp';
+import project44 from '../assets/project44.webp';
+import project45 from '../assets/project45.webp';
+import project46 from '../assets/project46.webp';
+// Multibagg.ai
+import mbLogo from '../assets/cases/mb-logo.webp';
+import mbC1 from '../assets/cases/mb-c1.webp';
+import mbC2 from '../assets/cases/mb-c2.webp';
+import mbC3 from '../assets/cases/mb-c3.webp';
+import mbC4 from '../assets/cases/mb-c4.webp';
 // Codeft
 import cfHero from '../assets/cases/cf-hero.webp';
 import cfAbout from '../assets/cases/cf-about.webp';
@@ -117,9 +138,12 @@ export const tools = [
 
 ];
 
+// group decides which tab a project appears under in the work section:
+// 'saas' (SaaS), 'websites' (Websites) or 'mobile' (Mobile apps)
 export const projects = [
   {
     id: 6,
+    group: 'saas',
     title: 'Rentesy',
     category: 'Product Design',
     shortDescription: 'Adding a property, redesigned so every one is ready to lease.',
@@ -133,35 +157,38 @@ export const projects = [
     link: '#'
   },
   {
-    id: 7,
-    title: 'YourDOST',
+    id: 3,
+    group: 'saas',
+    title: 'Podtoposts',
     category: 'Product Design',
-    shortDescription: 'A counselling app made easier to reach on hard days.',
-    description: 'A concept redesign of sign-in, home and session booking.',
-    industry: 'Mental health',
-    tags: ['UX RESEARCH', 'MOBILE APP'],
-    year: '2026',
-    image: ydC1,
-    images: [ydC1, ydC4, ydC2, ydC3],
-    caseStudy: 'yourdost',
+    shortDescription: 'The first version of an AI podcast-to-posts tool.',
+    description: 'A free-flow first product that turns one episode into carousels, quote cards and posts.',
+    industry: 'Content Creation',
+    tags: ['UI DESIGN', 'STRATEGY'],
+    year: '2025',
+    image: project31,
+    images: [project31, project32, project33, project34, project35, project36, project37],
+    caseStudy: 'podtoposts',
     link: '#'
   },
   {
-    id: 5,
-    title: 'BrightCode Agency',
-    category: 'UI UX Design',
-    shortDescription: 'A white-label studio’s website that sells its process.',
-    description: 'A redesign that gives a services company proof it can show without naming a single client.',
-    industry: 'Tech Services',
-    tags: ['BRANDING', 'UX DESIGN', 'UI DESIGN'],
+    id: 4,
+    group: 'saas',
+    title: 'Joynt Delivery',
+    category: 'Product Design',
+    shortDescription: 'An online store for cannabis dispensaries.',
+    description: 'A clearer store for a regulated category: location, patients, medical cards and checkout.',
+    industry: 'E Commerce',
+    tags: ['PRODUCT DESIGN', 'UX SYSTEM'],
     year: '2025',
-    image: project47,
-    images: [project47, project48, project49, project50, project51],
-    caseStudy: 'brightcode',
+    image: project41,
+    images: [project41, project42, project43, project44, project45, project46],
+    caseStudy: 'joynt',
     link: '#'
   },
   {
     id: 1,
+    group: 'websites',
     title: 'Specter',
     category: 'Product Design',
     shortDescription: 'The first website for an AI deal-sourcing platform.',
@@ -176,6 +203,7 @@ export const projects = [
   },
   {
     id: 2,
+    group: 'websites',
     title: 'Planck Network',
     category: 'UI UX Design',
     shortDescription: 'A website for a decentralised AI cloud.',
@@ -190,6 +218,7 @@ export const projects = [
   },
   {
     id: 9,
+    group: 'websites',
     title: 'Codeft',
     category: 'Web Design',
     shortDescription: 'A studio website that finally says what makes the studio different.',
@@ -202,4 +231,49 @@ export const projects = [
     caseStudy: 'codeft',
     link: '#'
   },
+  {
+    id: 5,
+    group: 'websites',
+    title: 'BrightCode Agency',
+    category: 'UI UX Design',
+    shortDescription: 'A white-label studio’s website that sells its process.',
+    description: 'A redesign that gives a services company proof it can show without naming a single client.',
+    industry: 'Tech Services',
+    tags: ['BRANDING', 'UX DESIGN', 'UI DESIGN'],
+    year: '2025',
+    image: project47,
+    images: [project47, project48, project49, project50, project51],
+    caseStudy: 'brightcode',
+    link: '#'
+  },
+  {
+    id: 7,
+    group: 'mobile',
+    title: 'YourDOST',
+    category: 'Product Design',
+    shortDescription: 'A counselling app made easier to reach on hard days.',
+    description: 'A concept redesign of sign-in, home and session booking.',
+    industry: 'Mental health',
+    tags: ['UX RESEARCH', 'MOBILE APP'],
+    year: '2026',
+    image: ydC1,
+    images: [ydC1, ydC4, ydC2, ydC3],
+    caseStudy: 'yourdost',
+    link: '#'
+  },
+  {
+    id: 8,
+    group: 'mobile',
+    title: 'Multibagg.ai',
+    category: 'Product Design',
+    shortDescription: 'A stock market screen that answers “how’s the market?” first.',
+    description: 'A redesign of the Market screen in an AI stock research app.',
+    industry: 'Fintech',
+    tags: ['MOBILE APP', 'DATA DESIGN'],
+    year: '2026',
+    image: mbLogo,
+    images: [mbLogo, mbC1, mbC2, mbC3, mbC4],
+    caseStudy: 'multibagg',
+    link: '#'
+  }
 ];

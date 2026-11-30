@@ -24,7 +24,7 @@ const yourdost = {
   slug: 'yourdost',
   draft: false,
   kind: 'Concept redesign',
-  number: '02',
+  number: '08',
   year: 'Nov 2026',
   title: 'YourDOST',
   summary:

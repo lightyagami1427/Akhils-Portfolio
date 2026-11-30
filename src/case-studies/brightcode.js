@@ -24,7 +24,7 @@ const brand = {
 const brightcode = {
   slug: 'brightcode',
   draft: false,
-  number: '03',
+  number: '07',
   kind: 'Client work',
   year: '2025',
   title: 'BrightCode Agency',

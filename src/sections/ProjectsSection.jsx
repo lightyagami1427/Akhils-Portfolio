@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import { projects } from '../data/portfolio';
@@ -143,17 +143,72 @@ const ProjectFrame = ({ project }) => {
   );
 };
 
+// The work tabs. A project's `group` in src/data/portfolio.js decides where it appears.
+const GROUPS = [
+  { id: 'saas', label: 'SaaS' },
+  { id: 'websites', label: 'Websites' },
+  { id: 'mobile', label: 'Mobile apps' },
+];
+
 const ProjectsSection = () => {
+  const [active, setActive] = useState(GROUPS[0].id);
+  const tabRefs = useRef([]);
+  const shown = projects.filter((project) => project.group === active);
+
+  // Left and right arrows move between tabs
+  const handleKeyDown = (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const index = GROUPS.findIndex((group) => group.id === active);
+    const next = (index + step + GROUPS.length) % GROUPS.length;
+    setActive(GROUPS[next].id);
+    tabRefs.current[next]?.focus();
+  };
+
   return (
-    <section id="work" data-annotate="work: screens crossfade 0.3s, write-up is sticky" className="bg-background text-primary py-20 sm:py-28 transition-colors duration-300">
+    <section id="work" data-annotate="work: three tabs, screens crossfade 0.3s, write-up is sticky" className="bg-background text-primary py-20 sm:py-28 transition-colors duration-300">
       <div className="shell">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 mb-12 sm:mb-16">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
           <h2 data-spec="Heading" className="heading text-[clamp(2.75rem,7vw,5.5rem)]">Selected work</h2>
-          <p className="text-[15.5px] text-secondary pb-2">{projects.length} projects. Flip through the screens of each one.</p>
+          <p className="text-[15.5px] text-secondary pb-2">{projects.length} projects across SaaS, websites and mobile apps.</p>
         </div>
 
-        <div className="flex flex-col gap-20 sm:gap-28">
-          {projects.map((project) => (
+        <div
+          role="tablist"
+          aria-label="Kind of project"
+          onKeyDown={handleKeyDown}
+          className="mt-8 sm:mt-10 mb-12 sm:mb-16 -mx-5 px-5 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto no-scrollbar"
+        >
+          {GROUPS.map((group, index) => {
+            const selected = group.id === active;
+            const count = projects.filter((project) => project.group === group.id).length;
+            return (
+              <button
+                key={group.id}
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
+                type="button"
+                role="tab"
+                id={`work-tab-${group.id}`}
+                aria-selected={selected}
+                aria-controls="work-panel"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(group.id)}
+                className={`shrink-0 h-12 px-5 rounded-xl inline-flex items-center gap-2.5 text-[15.5px] font-semibold whitespace-nowrap transition-colors ${
+                  selected ? 'bg-primary text-background' : 'border border-line text-primary hover:bg-card'
+                }`}
+              >
+                {group.label}
+                <span className={`rounded-md px-1.5 py-0.5 text-[12px] tabular-nums ${selected ? 'bg-background/20' : 'bg-card text-secondary'}`}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${active}`} className="flex flex-col gap-20 sm:gap-28">
+          {shown.map((project) => (
             <ProjectFrame key={project.id} project={project} />
           ))}
         </div>
