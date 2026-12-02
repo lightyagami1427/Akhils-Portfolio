@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 // Self-hosted fonts, so nothing is fetched from Google Fonts
-import '@fontsource-variable/inter-tight/wght.css'
+import '@fontsource-variable/geist/wght.css'
 import '@fontsource/caveat/latin-600.css'
 import './index.css'
 import App from './App.jsx'

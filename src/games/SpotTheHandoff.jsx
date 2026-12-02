@@ -56,7 +56,7 @@ const ProductCard = ({ shipped, differences, found, revealed }) => {
       </p>
 
       <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[11px] sm:text-[13px]">
-        <span data-spot="stars" className={`text-amber-500 tracking-tight ${mark('stars')}`}>
+        <span data-spot="stars" className={`text-amber-500 tracking-[-0.03em] ${mark('stars')}`}>
           {changed('stars') ? '★★★★☆' : '★★★★★'}
         </span>
         <span data-spot="reviews" className={`text-secondary ${mark('reviews')}`}>

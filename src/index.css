@@ -28,8 +28,8 @@
   --color-spec: #c2660a;
   --color-grid: rgba(0, 0, 0, 0.055);
 
-  --font-sans: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
-  --font-display: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
+  --font-sans: "Geist Variable", "Geist", system-ui, sans-serif;
+  --font-display: "Geist Variable", "Geist", system-ui, sans-serif;
   --font-script: "Caveat", "Segoe Script", cursive;
 }
 
@@ -58,6 +58,7 @@
     @apply bg-background text-primary antialiased selection:bg-accent selection:text-white;
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
+    letter-spacing: -0.03em;
   }
 
   strong,
@@ -76,7 +77,7 @@
 .display {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   line-height: 0.95;
 }
 

@@ -33,7 +33,7 @@ const StatementSection = () => {
             <svg width="22" height="22" viewBox="0 0 22 22" className="block shrink-0">
               <path d="M3 2.5 18.5 9l-6.6 2.3L9.5 18 3 2.5Z" fill="var(--color-accent)" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
             </svg>
-            <span className="mt-4 -ml-1 rounded-full rounded-tl-none bg-accent px-3 py-1.5 text-[13px] font-semibold leading-none tracking-normal text-white whitespace-nowrap">
+            <span className="mt-4 -ml-1 rounded-full rounded-tl-none bg-accent px-3 py-1.5 text-[13px] font-semibold leading-none tracking-[-0.03em] text-white whitespace-nowrap">
               Akhil Nishtala
             </span>
           </span>

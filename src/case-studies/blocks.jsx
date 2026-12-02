@@ -906,12 +906,12 @@ const Journey = ({ stages, note }) => {
             <p key={stage.name} className="px-2 py-3 border-t border-line text-[13.5px] leading-snug">{stage.doing}</p>
           ))}
 
-          <span className={`${rowLabel} py-3 border-t border-line`}>Thinking<span className="block normal-case tracking-normal font-normal">assumed</span></span>
+          <span className={`${rowLabel} py-3 border-t border-line`}>Thinking<span className="block normal-case tracking-[-0.03em] font-normal">assumed</span></span>
           {stages.map((stage) => (
             <p key={stage.name} className="px-2 py-3 border-t border-line text-[13.5px] leading-snug italic text-secondary">&ldquo;{stage.thinking}&rdquo;</p>
           ))}
 
-          <span className={`${rowLabel} py-3 border-t border-line`}>Feeling<span className="block normal-case tracking-normal font-normal">assumed</span></span>
+          <span className={`${rowLabel} py-3 border-t border-line`}>Feeling<span className="block normal-case tracking-[-0.03em] font-normal">assumed</span></span>
           <div className="relative border-t border-line" style={{ gridColumn: `span ${stages.length}` }}>
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="block h-28 w-full" aria-hidden="true">
               <line x1="0" y1="50" x2="100" y2="50" stroke="var(--color-line)" strokeDasharray="1.5 1.5" vectorEffect="non-scaling-stroke" />
@@ -925,7 +925,7 @@ const Journey = ({ stages, note }) => {
             ))}
           </div>
 
-          <span className={`${rowLabel} py-3 border-t border-line`}>Pain points<span className="block normal-case tracking-normal font-normal">observed</span></span>
+          <span className={`${rowLabel} py-3 border-t border-line`}>Pain points<span className="block normal-case tracking-[-0.03em] font-normal">observed</span></span>
           {stages.map((stage) => (
             <div key={stage.name} className="px-2 py-3 border-t border-line flex flex-col gap-1.5">
               {stage.pains.map((pain) => (
