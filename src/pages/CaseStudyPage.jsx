@@ -113,7 +113,7 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
             <h1 data-spec="Display" className="display mt-3 text-[clamp(3.5rem,11vw,8.5rem)]">{study.title}</h1>
             <p className="mt-6 text-[20px] sm:text-[24px] leading-snug font-medium max-w-[44rem]">{study.summary}</p>
             <p className="mt-4 text-[14.5px] text-secondary">
-              <span className="rounded bg-accent px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white mr-2">What this shows</span>
+              <span className="rounded bg-accent px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white mr-2">What this shows</span>
               {study.shows}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -163,7 +163,7 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
                   aria-labelledby={`cs-${section.id}-title`}
                   className={`scroll-mt-8 pb-16 ${index > 0 ? 'pt-16 border-t border-dashed border-line' : ''}`}
                 >
-                  <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-stamp">{section.eyebrow}</p>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-stamp">{section.eyebrow}</p>
                   <h2 id={`cs-${section.id}-title`} className="heading mt-2 text-[clamp(2.1rem,4.5vw,3.25rem)]">
                     {section.title}
                     {section.confirm && <Pin className="ml-3 -translate-y-1" />}

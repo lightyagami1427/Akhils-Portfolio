@@ -43,7 +43,7 @@ const ProductCard = ({ shipped, differences, found, revealed }) => {
         <FiHeadphones className="h-1/2 w-1/2 text-white" aria-hidden="true" />
         <span
           data-spot="badge"
-          className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-bold ${
+          className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold ${
             changed('badge') ? 'opacity-0' : 'bg-white text-black'
           } ${mark('badge')}`}
         >
@@ -65,7 +65,7 @@ const ProductCard = ({ shipped, differences, found, revealed }) => {
       </p>
 
       <div className="mt-2.5 flex items-center justify-between gap-2">
-        <span data-spot="price" className={`text-[14px] sm:text-[18px] ${changed('price') ? 'font-normal' : 'font-bold'} ${mark('price')}`}>
+        <span data-spot="price" className={`text-[14px] sm:text-[18px] ${changed('price') ? 'font-normal' : 'font-semibold'} ${mark('price')}`}>
           $129
         </span>
         <span

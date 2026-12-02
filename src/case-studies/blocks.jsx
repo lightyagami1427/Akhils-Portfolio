@@ -15,7 +15,7 @@ export const Pin = ({ className = '' }) => {
   return (
     <span
       title="Reconstructed. Akhil to confirm, edit or cut."
-      className={`inline-flex items-center align-middle rounded px-1.5 py-[3px] text-[10.5px] font-bold uppercase tracking-wide leading-none bg-spec text-black whitespace-nowrap ${className}`}
+      className={`inline-flex items-center align-middle rounded px-1.5 py-[3px] text-[10.5px] font-semibold uppercase tracking-wide leading-none bg-spec text-black whitespace-nowrap ${className}`}
     >
       Confirm
     </span>
@@ -610,7 +610,7 @@ const Contrast = ({ items, note, finding }) => {
           const passes = item.ratio >= threshold;
           return (
             <div key={item.label} className="grid grid-cols-[2.25rem_1fr] sm:grid-cols-[2.25rem_11rem_1fr] items-center gap-x-3 gap-y-1">
-              <span className="h-9 w-9 rounded-md flex items-center justify-center text-[13px] font-bold border border-line" style={{ backgroundColor: item.bg, color: item.fg }} aria-hidden="true">
+              <span className="h-9 w-9 rounded-md flex items-center justify-center text-[13px] font-semibold border border-line" style={{ backgroundColor: item.bg, color: item.fg }} aria-hidden="true">
                 {item.kind === 'boundary' ? '▢' : 'Aa'}
               </span>
               <span className="text-[14px] font-medium leading-tight">
@@ -733,7 +733,7 @@ const Impact = ({ items: allItems, note, noteConfirm = true }) => {
       {items.map((item, index) =>
         item.value ? (
           <div key={item.label} className="rounded-xl border border-line p-5" style={{ backgroundColor: tint(['green', 'blue', 'amber', 'violet'][index % 4], 16) }}>
-            {item.kind && <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.1em] text-secondary">{item.kind}</p>}
+            {item.kind && <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-secondary">{item.kind}</p>}
             <p className="heading text-[2.75rem]">{item.value}</p>
             <p className="mt-2 text-[15.5px] font-semibold">
               {item.label} {item.confirm && <Pin className="ml-1" />}
@@ -888,7 +888,7 @@ const Journey = ({ stages, note }) => {
   const width = 100 / stages.length;
   const points = stages.map((stage, index) => [index * width + width / 2, 90 - stage.feeling * 18]);
   const path = points.map(([x, y], index) => `${index ? 'L' : 'M'}${x} ${y}`).join(' ');
-  const rowLabel = 'text-[12px] font-bold uppercase tracking-[0.1em] text-secondary';
+  const rowLabel = 'text-[12px] font-semibold uppercase tracking-[0.1em] text-secondary';
   return (
     <Card className="overflow-x-auto">
       <div className="min-w-[860px] p-5 sm:p-6">
@@ -1105,7 +1105,7 @@ const Severity = ({ counts, items, note }) => {
           </span>
         ))}
       </div>
-      <p className="mt-6 text-[12px] font-bold uppercase tracking-[0.1em] text-secondary">High severity</p>
+      <p className="mt-6 text-[12px] font-semibold uppercase tracking-[0.1em] text-secondary">High severity</p>
       <ul className="mt-2">
         {items.map((item) => (
           <li key={item.text} className="flex items-start gap-3 py-3 border-t border-line first:border-t-0">
@@ -1124,10 +1124,10 @@ const Insights = ({ items }) => (
   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
     {items.map((item, index) => (
       <Card key={item.title} className={`p-5 flex flex-col ${index === 0 ? 'text-white border-transparent' : ''}`} style={index === 0 ? { backgroundColor: '#2d2357' } : undefined}>
-        <span className={`h-7 w-7 rounded-full flex items-center justify-center text-[13px] font-bold ${index === 0 ? 'bg-[#ffd23f] text-black' : 'bg-primary text-background'}`}>{index + 1}</span>
+        <span className={`h-7 w-7 rounded-full flex items-center justify-center text-[13px] font-semibold ${index === 0 ? 'bg-[#ffd23f] text-black' : 'bg-primary text-background'}`}>{index + 1}</span>
         <p className="mt-4 text-[17px] font-semibold leading-snug">{item.title}</p>
         <p className={`mt-2 text-[13.5px] leading-relaxed ${index === 0 ? 'text-white/75' : 'text-secondary'}`}>{item.evidence}</p>
-        <p className={`mt-auto pt-4 text-[11.5px] font-bold uppercase tracking-[0.1em] ${index === 0 ? 'text-[#ffd23f]' : 'text-secondary'}`}>How might we</p>
+        <p className={`mt-auto pt-4 text-[11.5px] font-semibold uppercase tracking-[0.1em] ${index === 0 ? 'text-[#ffd23f]' : 'text-secondary'}`}>How might we</p>
         <p className="mt-1 text-[14.5px] leading-snug">{item.hmw}</p>
       </Card>
     ))}

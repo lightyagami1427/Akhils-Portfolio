@@ -28,8 +28,8 @@
   --color-spec: #c2660a;
   --color-grid: rgba(0, 0, 0, 0.055);
 
-  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
   --font-script: "Caveat", "Segoe Script", cursive;
 }
 
@@ -60,6 +60,11 @@
     font-feature-settings: "ss01", "cv11";
   }
 
+  strong,
+  b {
+    font-weight: 600;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
@@ -70,17 +75,15 @@
 /* Big condensed headline style */
 .display {
   font-family: var(--font-display);
-  font-stretch: 75%;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 0.9;
+  line-height: 0.95;
 }
 
 /* Section headings */
 .heading {
   font-family: var(--font-display);
-  font-stretch: 85%;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
 }

@@ -58,7 +58,7 @@ const ExperienceCard = ({ exp, index }) => {
         viewport={{ once: true }}
         transition={{ type: "spring", stiffness: 520, damping: 20, delay: 0.35 + index * 0.12 }}
         style={{ rotate: tilt }}
-        className="absolute -top-3 right-7 px-2 py-[3px] rounded-[5px] border-2 border-stamp bg-background text-stamp text-[10px] leading-none font-black uppercase tracking-[0.2em] select-none pointer-events-none"
+        className="absolute -top-3 right-7 px-2 py-[3px] rounded-[5px] border-2 border-stamp bg-background text-stamp text-[10px] leading-none font-semibold uppercase tracking-[0.2em] select-none pointer-events-none"
       >
         Hired
       </motion.span>

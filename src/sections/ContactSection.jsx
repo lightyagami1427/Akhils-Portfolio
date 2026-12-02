@@ -69,7 +69,7 @@ const Thread = ({ company }) => {
             transition={{ duration: 0.35, delay: 0.25 + index * 0.45 }}
             className="flex gap-3 py-3 border-b border-line last:border-b-0"
           >
-            <span className="mt-0.5 h-8 w-8 shrink-0 rounded-full flex items-center justify-center text-[13px] font-bold text-white" style={{ backgroundColor: comment.color }} aria-hidden="true">
+            <span className="mt-0.5 h-8 w-8 shrink-0 rounded-full flex items-center justify-center text-[13px] font-semibold text-white" style={{ backgroundColor: comment.color }} aria-hidden="true">
               {comment.role.charAt(0).toUpperCase()}
             </span>
             <div className="min-w-0">
@@ -191,8 +191,10 @@ const ContactSection = () => {
               Available for new projects
             </p>
 
-            <h2 data-spec="Display" className="display mt-6 text-[clamp(3rem,8.5vw,8.25rem)] max-w-[11ch]">
-              Say anything except &ldquo;we&rsquo;ll get back to you.&rdquo;
+            <h2 data-spec="Display" className="display mt-6 text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.02]">
+              Say anything <br className="hidden sm:inline" />
+              except &ldquo;we&rsquo;ll get <br className="hidden sm:inline" />
+              back to you.&rdquo;
             </h2>
 
             {/* Email, copyable in one click */}

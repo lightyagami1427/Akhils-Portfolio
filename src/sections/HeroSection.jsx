@@ -72,7 +72,7 @@ const HeroSection = ({ theme, toggleTheme, glasses, toggleGlasses, toggleHurry }
     >
       {/* Top bar */}
       <header className="shell flex items-center justify-between gap-4 pt-5 sm:pt-7 relative z-30">
-        <a href="#top" className="font-display text-[19px] font-bold tracking-tight text-primary whitespace-nowrap" style={{ fontStretch: '85%' }}>
+        <a href="#top" className="font-display text-[19px] font-semibold tracking-tight text-primary whitespace-nowrap">
           Akhil Nishtala
         </a>
 

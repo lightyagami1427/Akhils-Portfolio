@@ -98,11 +98,11 @@ const ProjectFrame = ({ project }) => {
           {study ? (
             <dl className="mt-6 border-t border-line">
               <div className="py-3.5 border-b border-line">
-                <dt className="text-[12px] font-bold uppercase tracking-[0.1em] text-stamp">Problem</dt>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.1em] text-stamp">Problem</dt>
                 <dd className="mt-1.5 text-[16px] font-medium">{study.card.problem}</dd>
               </div>
               <div className="py-3.5 border-b border-line">
-                <dt className="text-[12px] font-bold uppercase tracking-[0.1em] text-secondary">What I did</dt>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.1em] text-secondary">What I did</dt>
                 <dd className="mt-2 flex flex-wrap gap-1.5">
                   {study.card.did.map((label) => (
                     <span key={label} className="rounded-md border border-line bg-surface px-2.5 py-1 text-[13.5px] font-medium">
@@ -113,7 +113,7 @@ const ProjectFrame = ({ project }) => {
               </div>
               {result && (
                 <div className="py-3.5 border-b border-line">
-                  <dt className="text-[12px] font-bold uppercase tracking-[0.1em] text-secondary">Result</dt>
+                  <dt className="text-[12px] font-semibold uppercase tracking-[0.1em] text-secondary">Result</dt>
                   <dd className="mt-2 flex items-baseline gap-2.5">
                     <span className="display text-[2.4rem] leading-none">{result.value}</span>
                     <span className="text-[15px] font-semibold">{result.label}</span>

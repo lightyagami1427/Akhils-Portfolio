@@ -12,7 +12,7 @@ const RESUME_URL = 'https://drive.google.com/file/d/1SccGI_9RuJTLRuAfWZaFL-CjYij
 
 const Block = ({ title, children }) => (
   <section className="pt-10 sm:pt-12">
-    <h2 className="text-[12px] font-bold uppercase tracking-[0.12em] text-stamp">{title}</h2>
+    <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-stamp">{title}</h2>
     <div className="mt-4">{children}</div>
   </section>
 );

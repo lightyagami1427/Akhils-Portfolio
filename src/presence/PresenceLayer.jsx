@@ -57,7 +57,7 @@ const describeView = (view) => {
 
 const Avatar = ({ person, size = 28 }) => (
   <span
-    className="shrink-0 rounded-full ring-2 ring-surface flex items-center justify-center font-bold text-white"
+    className="shrink-0 rounded-full ring-2 ring-surface flex items-center justify-center font-semibold text-white"
     style={{ width: size, height: size, fontSize: size * 0.38, backgroundColor: person.color }}
     aria-hidden="true"
   >
