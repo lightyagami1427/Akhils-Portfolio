@@ -1,11 +1,12 @@
 import React from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { openCaseStudy } from '../utils/openCaseStudy';
+import { caseStudyPath } from '../utils/router';
 
 // One headline number from a case study, linking to it
 const ResultCard = ({ item, compact = false }) => (
   <a
-    href={`#case-${item.slug}`}
+    href={caseStudyPath(item.slug)}
     onClick={(event) => openCaseStudy(event, item.slug)}
     className="group flex flex-col justify-between rounded-2xl border border-line bg-surface p-5 sm:p-6 hover:border-primary transition-colors"
   >

@@ -5,6 +5,7 @@ import { caseStudies } from '../case-studies';
 import { highlights, resultsOf } from '../case-studies/highlights';
 import ResultCard from '../components/ResultCard';
 import { openCaseStudy } from '../utils/openCaseStudy';
+import { caseStudyPath } from '../utils/router';
 
 const EMAIL = 'mailto:akhilnishtala14@gmail.com';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/akhil-n-8086a5225/';
@@ -84,7 +85,7 @@ const QuickView = ({ theme, toggleTheme, exit }) => (
             return (
               <li key={project.id} className="border-b border-line">
                 <a
-                  href={study ? `#case-${study.slug}` : '#work'}
+                  href={study ? caseStudyPath(study.slug) : '#work'}
                   onClick={(event) => study && openCaseStudy(event, study.slug)}
                   className="group grid grid-cols-[1fr_auto] sm:grid-cols-[13rem_1fr_9rem_auto] items-center gap-x-5 gap-y-1 py-4"
                 >

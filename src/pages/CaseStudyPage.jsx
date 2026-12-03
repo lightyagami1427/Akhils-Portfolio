@@ -4,6 +4,8 @@ import { Block, Pin, Trio } from '../case-studies/blocks';
 import { DraftContext } from '../case-studies/draftContext';
 import GlassesIcon from '../components/GlassesIcon';
 import { caseStudyOrder } from '../case-studies';
+import { openCaseStudy } from '../utils/openCaseStudy';
+import { caseStudyPath } from '../utils/router';
 
 const scrollToSection = (id) => {
   document.getElementById(`cs-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -62,7 +64,7 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
       <div className="bg-background text-primary min-h-svh transition-colors duration-300">
         <header className="shell flex items-center justify-between gap-4 pt-5 sm:pt-7">
           <a
-            href="#work"
+            href="/#work"
             onClick={(event) => {
               event.preventDefault();
               goHome('work');
@@ -178,11 +180,8 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
               ))}
 
               <a
-                href={`#case-${next.slug}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  window.location.hash = `case-${next.slug}`;
-                }}
+                href={caseStudyPath(next.slug)}
+                onClick={(event) => openCaseStudy(event, next.slug)}
                 className="group mt-4 grid grid-cols-1 sm:grid-cols-[1fr_15rem] items-center gap-6 rounded-2xl border border-line bg-surface p-5 sm:p-7 hover:border-primary transition-colors"
               >
                 <span>
@@ -196,7 +195,7 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
               </a>
 
               <a
-                href="#work"
+                href="/#work"
                 onClick={(event) => {
                   event.preventDefault();
                   goHome('work');

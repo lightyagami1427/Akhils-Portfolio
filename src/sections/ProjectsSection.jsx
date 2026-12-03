@@ -4,6 +4,8 @@ import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import { projects } from '../data/portfolio';
 import { caseStudies } from '../case-studies';
 import { resultsOf } from '../case-studies/highlights';
+import { openCaseStudy } from '../utils/openCaseStudy';
+import { caseStudyPath } from '../utils/router';
 
 // "UI DESIGN" -> "UI design"
 const formatTag = (tag) => {
@@ -127,11 +129,8 @@ const ProjectFrame = ({ project }) => {
 
           {project.caseStudy && (
             <a
-              href={`#case-${project.caseStudy}`}
-              onClick={(event) => {
-                event.preventDefault();
-                window.location.hash = `case-${project.caseStudy}`;
-              }}
+              href={caseStudyPath(project.caseStudy)}
+              onClick={(event) => openCaseStudy(event, project.caseStudy)}
               className="mt-6 h-12 px-6 rounded-xl bg-primary text-background text-[15px] font-semibold inline-flex items-center gap-2 hover:opacity-85 transition-opacity"
             >
               Read the case study <FiArrowRight size={16} aria-hidden="true" />

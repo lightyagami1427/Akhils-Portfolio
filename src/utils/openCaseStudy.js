@@ -1,5 +1,8 @@
-// Case studies live at #case-<slug>. Setting the hash directly avoids the smooth-scroll library swallowing the click.
+import { caseStudyPath, isModifiedClick, navigate } from './router';
+
+// Opens a case study at /work/<slug> without a page reload. Cmd/Ctrl-click still opens a new tab.
 export const openCaseStudy = (event, slug) => {
+  if (isModifiedClick(event)) return;
   event.preventDefault();
-  window.location.hash = `case-${slug}`;
+  navigate(caseStudyPath(slug));
 };

@@ -16,6 +16,8 @@ import PresenceLayer from './presence/PresenceLayer';
 import { Analytics } from '@vercel/analytics/react';
 import ResultsSection from './sections/ResultsSection';
 import { FiX } from 'react-icons/fi';
+import { LOCATION_EVENT, isModifiedClick, navigate, readRoute } from './utils/router';
+import { applyMeta, homeMeta, studyMeta } from './seo/site';
 
 // Loaded only when someone opens a case study or the 60-second version
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'));
@@ -40,30 +42,51 @@ function App() {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  // Simple hash routing: #case-planck opens a case study, anything else is the home page
-  const [route, setRoute] = useState(() => window.location.hash);
+  // Path routing: /work/planck opens a case study, / is the home page (#work etc. are its sections)
+  const [route, setRoute] = useState(readRoute);
 
   useEffect(() => {
-    const handleHashChange = () => setRoute(window.location.hash);
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    const update = () => setRoute(readRoute());
+    // Internal links change the page without a reload. On a case study, "#work" means the home page's section.
+    const handleClick = (event) => {
+      if (event.defaultPrevented || isModifiedClick(event)) return;
+      const link = event.target.closest?.('a[href^="/"], a[href^="#"]');
+      if (!link || link.target || link.hasAttribute('download')) return;
+      const href = link.getAttribute('href');
+      if (href.startsWith('#') && window.location.pathname === '/') return; // in-page anchor, left to smooth scroll
+      event.preventDefault();
+      navigate(href.startsWith('#') ? `/${href}` : href);
+    };
+    window.addEventListener('popstate', update);
+    window.addEventListener('hashchange', update);
+    window.addEventListener(LOCATION_EVENT, update);
+    document.addEventListener('click', handleClick);
+    return () => {
+      window.removeEventListener('popstate', update);
+      window.removeEventListener('hashchange', update);
+      window.removeEventListener(LOCATION_EVENT, update);
+      document.removeEventListener('click', handleClick);
+    };
   }, []);
 
-  const study = route.startsWith('#case-') ? caseStudies[route.slice('#case-'.length)] : null;
+  const study = route.slug ? caseStudies[route.slug] : null;
+
+  // Title, description and share tags for the page being shown
+  useEffect(() => {
+    applyMeta(study ? studyMeta(study) : homeMeta);
+  }, [study]);
 
   // Open case studies at the top, and land home links on their section
   useEffect(() => {
-    if (study) {
+    if (study || route.hash.length <= 1) {
       window.scrollTo(0, 0);
       return;
     }
-    if (route.length > 1) {
-      requestAnimationFrame(() => document.getElementById(route.slice(1))?.scrollIntoView());
-    }
+    requestAnimationFrame(() => document.getElementById(route.hash.slice(1))?.scrollIntoView());
   }, [route, study]);
 
   const goHome = (section) => {
-    window.location.hash = section;
+    navigate(`/#${section}`);
   };
 
   // "In a hurry?" mode: a 60-second version of the whole site

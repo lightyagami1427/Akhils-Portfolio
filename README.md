@@ -26,7 +26,7 @@ npm run lint     # check the code
    - Output directory: `dist`
 4. Click **Deploy**. Every push to `main` redeploys automatically.
 
-No extra config is needed. Pages use hash links (`/#case-planck`), so there are no server routes to set up.
+Case studies live at real URLs (`/work/planck`). `npm run build` pre-renders each one to `dist/work/<slug>.html` with its own title, description, share image and structured data, plus `sitemap.xml`; `vercel.json` turns on clean URLs. SEO text lives in `src/seo/site.js`, and the site address is `SITE_URL` there.
 
 ## Where to edit things
 

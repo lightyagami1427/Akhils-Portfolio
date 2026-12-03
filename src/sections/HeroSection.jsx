@@ -128,6 +128,10 @@ const HeroSection = ({ theme, toggleTheme, glasses, toggleGlasses, toggleHurry }
             </p>
           )}
           <h1 data-spec="Display" className="display text-primary text-[clamp(3.5rem,17vw,6.5rem)] lg:text-[clamp(5.5rem,8.6vw,9rem)]">
+            {/* What people search for, said plainly above the joke */}
+            <span className="block mb-5 text-[15px] sm:text-[16px] font-medium leading-snug tracking-[-0.03em] text-secondary">
+              Akhil Nishtala · Freelance Product &amp; UI/UX Designer
+            </span>
             Seriously
             <br />
             a good
@@ -151,7 +155,7 @@ const HeroSection = ({ theme, toggleTheme, glasses, toggleGlasses, toggleHurry }
               </span>
               Designing at Flyingduck
             </li>
-            <li className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5">India, working globally</li>
+            <li className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5">Hyderabad, India · working globally</li>
             <li className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5">Open to freelance</li>
           </ul>
 
