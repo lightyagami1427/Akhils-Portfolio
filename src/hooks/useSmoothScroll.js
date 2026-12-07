@@ -16,6 +16,8 @@ export const useSmoothScroll = () => {
       anchors: true, // smooth-scroll the in-page links (Work, Experience, Back to top)
     });
 
+    window.__lenis = lenis; // the preloader pauses it, the layers panel steers it
+
     function raf(time) {
       lenis.raf(time);
       requestAnimationFrame(raf);
@@ -25,6 +27,7 @@ export const useSmoothScroll = () => {
 
     return () => {
       lenis.destroy();
+      if (window.__lenis === lenis) window.__lenis = null;
     };
   }, []);
 };

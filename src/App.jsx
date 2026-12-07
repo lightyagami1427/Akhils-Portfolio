@@ -1,20 +1,24 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import HeroSection from './sections/HeroSection';
-import ProjectsSection from './sections/ProjectsSection';
+import WorkSection from './sections/WorkSection';
+import ResultsMarquee from './sections/ResultsMarquee';
+import CursorLabel from './components/CursorLabel';
+import RemixPanel from './components/signal/RemixPanel';
+import Preloader from './components/signal/Preloader';
+import LayersPanel from './components/signal/LayersPanel';
+import PixelSparks from './components/signal/PixelSparks';
+import VelocityBand from './sections/VelocityBand';
 import MoreWorkSection from './sections/MoreWorkSection';
 import ToolsSection from './sections/ToolsSection';
 import StatementSection from './sections/StatementSection';
 import ExperienceSection from './sections/ExperienceSection';
 import ContactSection from './sections/ContactSection';
 import DesignTestSection from './sections/DesignTestSection';
-import StickyNote from './components/StickyNote';
-import ScrollMeter from './components/ScrollMeter';
 import GlassesInspector from './components/GlassesInspector';
 import { caseStudies } from './case-studies';
 import PresenceLayer from './presence/PresenceLayer';
 import { Analytics } from '@vercel/analytics/react';
-import ResultsSection from './sections/ResultsSection';
 import { FiX } from 'react-icons/fi';
 import { LOCATION_EVENT, isModifiedClick, navigate, readRoute } from './utils/router';
 import { applyMeta, homeMeta, studyMeta } from './seo/site';
@@ -27,9 +31,9 @@ function App() {
   useSmoothScroll();
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') || 'light';
+      return localStorage.getItem('theme') || 'dark';
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {
@@ -70,6 +74,19 @@ function App() {
   }, []);
 
   const study = route.slug ? caseStudies[route.slug] : null;
+
+  // The playful loading screen: home page only, once per browser session
+  const [loading, setLoading] = useState(() => {
+    if (typeof window === 'undefined' || readRoute().slug || sessionStorage.getItem('loaded')) return false;
+    document.documentElement.dataset.loading = 'true'; // the hero waits for it
+    return true;
+  });
+  const finishLoading = () => {
+    sessionStorage.setItem('loaded', '1');
+    delete document.documentElement.dataset.loading;
+    setLoading(false);
+    window.dispatchEvent(new Event('loader:done'));
+  };
 
   // Title, description and share tags for the page being shown
   useEffect(() => {
@@ -113,7 +130,10 @@ function App() {
     <div className="bg-background text-primary min-h-screen transition-colors duration-300 relative">
       {/* Vercel Analytics: page views, only counted once the site is deployed on Vercel */}
       <Analytics />
-      {!glasses && !hurry && <ScrollMeter />}
+      <CursorLabel />
+      {loading && <Preloader onDone={finishLoading} />}
+      <PixelSparks />
+      {!glasses && <RemixPanel />}
       <PresenceLayer view={study ? `case-${study.slug}` : hurry ? 'quick' : 'home'} raised={glasses} />
       {glasses && (
         <>
@@ -144,33 +164,18 @@ function App() {
         <QuickView theme={theme} toggleTheme={toggleTheme} exit={toggleHurry} />
       ) : (
         <main>
+          <LayersPanel />
           <HeroSection theme={theme} toggleTheme={toggleTheme} glasses={glasses} toggleGlasses={toggleGlasses} toggleHurry={toggleHurry} />
-          <StickyNote color="yellow" tilt={-3} align="right" spacing="mt-14 -mb-4 sm:-my-10">
-            They say AI replaces designers. So I turned myself into an AI designer, so I don&rsquo;t get replaced.
-          </StickyNote>
-          {/* Proof first */}
-          <ResultsSection />
-          <ProjectsSection />
-          <StickyNote color="pink" tilt={2.5} align="left" spacing="-mt-8 mb-12 sm:-mt-12 sm:mb-16">
-            Yes, I can make the logo bigger. No, I won&rsquo;t be happy about it.
-          </StickyNote>
+          {/* Proof first: real numbers, then the work behind them */}
+          <ResultsMarquee />
+          <WorkSection />
           <MoreWorkSection />
-          <ExperienceSection />
-          <StickyNote color="blue" tilt={-2} align="right">
-            My love language is auto layout.
-          </StickyNote>
+          <VelocityBand />
           <StatementSection />
+          <ExperienceSection />
           {/* Then the fun */}
           <ToolsSection />
           <DesignTestSection />
-          <StickyNote color="green" tilt={3} align="left">
-            I can&rsquo;t unsee 7px where 8px should be. It&rsquo;s a gift and a curse.
-          </StickyNote>
-          <div className="h-10" aria-hidden="true" />
-          <StickyNote color="violet" tilt={-2.5} align="center">
-            final_v2_FINAL_final(3).fig is a naming habit I&rsquo;ve quit. Mostly.
-          </StickyNote>
-          <div className="h-16 sm:h-20" aria-hidden="true" />
           <ContactSection />
         </main>
       )}

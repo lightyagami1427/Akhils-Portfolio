@@ -112,10 +112,10 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
                 </span>
               )}
             </p>
-            <h1 data-spec="Display" className="display mt-3 text-[clamp(3.5rem,11vw,8.5rem)]">{study.title}</h1>
+            <h1 data-spec="Display" className="display mt-3 text-[clamp(2.75rem,6vw,5rem)]">{study.title}</h1>
             <p className="mt-6 text-[20px] sm:text-[24px] leading-snug font-medium max-w-[44rem]">{study.summary}</p>
             <p className="mt-4 text-[14.5px] text-secondary">
-              <span className="rounded bg-accent px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-white mr-2">What this shows</span>
+              <span className="rounded bg-accent px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent-ink mr-2">What this shows</span>
               {study.shows}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -166,7 +166,7 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
                   className={`scroll-mt-8 pb-16 ${index > 0 ? 'pt-16 border-t border-dashed border-line' : ''}`}
                 >
                   <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-stamp">{section.eyebrow}</p>
-                  <h2 id={`cs-${section.id}-title`} className="heading mt-2 text-[clamp(2.1rem,4.5vw,3.25rem)]">
+                  <h2 id={`cs-${section.id}-title`} className="heading mt-2 text-[clamp(1.85rem,3.2vw,2.6rem)]">
                     {section.title}
                     {section.confirm && <Pin className="ml-3 -translate-y-1" />}
                   </h2>
@@ -186,7 +186,7 @@ const CaseStudyPage = ({ study, theme, toggleTheme, glasses, toggleGlasses, goHo
               >
                 <span>
                   <span className="text-[13px] font-semibold text-secondary">Next case study · {next.number}</span>
-                  <span className="display mt-2 block text-[clamp(2.5rem,6vw,4.5rem)]">{next.title}</span>
+                  <span className="display mt-2 block text-[clamp(2.25rem,4.2vw,3.5rem)]">{next.title}</span>
                   <span className="mt-3 block text-[15.5px] leading-relaxed text-secondary max-w-[34rem]">{next.summary}</span>
                 </span>
                 <span className="overflow-hidden rounded-lg border border-line bg-black aspect-[16/10]">

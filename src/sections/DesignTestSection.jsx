@@ -7,6 +7,7 @@ import PerfectCircle from '../games/PerfectCircle';
 import SpotTheHandoff from '../games/SpotTheHandoff';
 import ClientSpeak from '../games/ClientSpeak';
 import GlassesNote from '../components/GlassesNote';
+import SectionHeading from '../components/type/SectionHeading';
 
 // The arcade. Reorder, rename, or remove games here.
 const GAMES = [
@@ -35,12 +36,10 @@ const DesignTestSection = () => {
   };
 
   return (
-    <section id="arcade" data-annotate="arcade: 7 games, 6 in plain DOM, 1 on canvas" className="bg-background text-primary py-20 sm:py-28 transition-colors duration-300">
+    <section data-layer="Arcade" id="arcade" data-annotate="arcade: 7 games, 6 in plain DOM, 1 on canvas" className="bg-background text-primary py-24 sm:py-32 transition-colors duration-300">
       <div className="shell">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-          <h2 data-spec="Heading" className="heading text-[clamp(2.5rem,6.5vw,5rem)] max-w-[16ch]">
-            You&rsquo;ve tested enough designers. Your turn.
-          </h2>
+          <SectionHeading eyebrow="The arcade" title="You’ve tested enough designers. Your" accent="turn." />
           <p className="text-[15.5px] text-secondary pb-2 max-w-[24rem]">
             {GAMES.length} tiny design tests. Designers will get competitive. So will everyone else.
           </p>
@@ -65,7 +64,7 @@ const DesignTestSection = () => {
               aria-controls="arcade-panel"
               tabIndex={index === active ? 0 : -1}
               onClick={() => setActive(index)}
-              className={`shrink-0 h-11 px-4 rounded-xl inline-flex items-center gap-2.5 text-[14.5px] font-semibold whitespace-nowrap transition-colors ${
+              className={`shrink-0 h-10 px-4 rounded-full inline-flex items-center gap-2.5 text-[14px] font-medium whitespace-nowrap transition-colors ${
                 index === active ? 'bg-primary text-background' : 'border border-line text-primary hover:bg-card'
               }`}
             >

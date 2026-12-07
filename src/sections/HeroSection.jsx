@@ -1,238 +1,239 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { FiSun, FiMoon, FiArrowDown, FiClock } from 'react-icons/fi';
+import React, { useState, useEffect, useRef } from 'react';
+import { FiSun, FiMoon, FiArrowDown, FiArrowUpRight, FiClock } from 'react-icons/fi';
 import { getVisitorCompany } from '../utils/visitor';
-import ReviewCursor from '../components/ReviewCursor';
 import GlassesNote from '../components/GlassesNote';
 import GlassesIcon from '../components/GlassesIcon';
-import portrait from '../assets/avatar_headphones.webp';
+import SwapWord from '../components/type/SwapWord';
+import ParticleName from '../components/signal/ParticleName';
+import Magnetic from '../components/signal/Magnetic';
 
 const RESUME_URL = 'https://drive.google.com/file/d/1SccGI_9RuJTLRuAfWZaFL-CjYijlzDCf/view?usp=sharing';
-const LINKEDIN_URL = 'https://www.linkedin.com/in/akhil-n-8086a5225/';
 const EMAIL = 'mailto:akhilnishtala14@gmail.com';
 
-const ROLES = ['Product Designer', 'Creative Designer', 'UI UX Designer'];
+// The word at the end of the headline that visitors can swap. The first one is what search engines read.
+const OUTCOMES = ['obvious', 'effortless', 'calm', 'inevitable'];
 
-// The hiring conversation that plays out over the hero. Edit freely.
-const REVIEWERS = [
-  {
-    name: 'Recruiter',
-    comment: 'Okay, the work is actually good.',
-    color: 'var(--color-violet)',
-    from: { x: -220, y: 60 },
-    delay: 0.5,
-    position: 'left-[47%] top-[20%]',
-  },
-  {
-    name: 'Design lead',
-    comment: 'Love the confidence.',
-    color: 'var(--color-green)',
-    from: { x: 200, y: -90 },
-    delay: 1.7,
-    position: 'right-[3%] top-[13%]',
-  },
-  {
-    name: 'Founder',
-    comment: 'I think we should give him a chance.',
-    color: 'var(--color-orange)',
-    from: { x: -120, y: 160 },
-    delay: 2.9,
-    position: 'left-[50%] top-[71%]',
-  },
+const NAV = [
+  { label: 'Work', href: '#work' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Arcade', href: '#arcade' },
+  { label: 'Contact', href: '#contact' },
 ];
 
-// Small square handle on each corner of the selection box
-const Handle = ({ className }) => (
-  <span className={`absolute h-2.5 w-2.5 bg-white border-[1.5px] border-accent ${className}`} />
-);
+const NAME = 'Akhil Nishtala';
+
+const istTime = () =>
+  new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date());
 
 const HeroSection = ({ theme, toggleTheme, glasses, toggleGlasses, toggleHurry }) => {
-  const reduceMotion = useReducedMotion();
   const [company] = useState(getVisitorCompany);
-
-  // With a tailored link, the reviewers become that company's team
-  const reviewers = company
-    ? REVIEWERS.map((reviewer, index) => ({ ...reviewer, name: `${company} ${['recruiter', 'design lead', 'hiring manager'][index]}` }))
-    : REVIEWERS;
-  const [roleIndex, setRoleIndex] = useState(0);
+  const [time, setTime] = useState(istTime);
 
   useEffect(() => {
-    const roleInterval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }, 2500);
-    return () => clearInterval(roleInterval);
+    const timer = setInterval(() => setTime(istTime()), 20000);
+    return () => clearInterval(timer);
   }, []);
 
-  const lastReviewer = reviewers[reviewers.length - 1];
+  // The top bar gets a backdrop once the page scrolls
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Type playground: whatever the visitor types becomes the particle word
+  const [typed, setTyped] = useState('');
+  const [focused, setFocused] = useState(false);
+  const [count, setCount] = useState(0);
+  const input = useRef(null);
+  const shown = typed.trim() || NAME;
+
+  // Drift back to the name a few seconds after they stop playing
+  useEffect(() => {
+    if (!typed || focused) return undefined;
+    const timer = setTimeout(() => setTyped(''), 3500);
+    return () => clearTimeout(timer);
+  }, [typed, focused]);
+
+  // On the hero, just start typing: letters jump into the field
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.key.length !== 1 || !/[\p{L}\p{N}]/u.test(event.key)) return;
+      if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+      if (window.scrollY > window.innerHeight * 0.5) return;
+      input.current?.focus({ preventScroll: true });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const iconButton = 'h-9 w-9 rounded-full flex items-center justify-center text-primary hover:bg-card transition-colors';
 
   return (
-    <section
-      data-annotate="hero: 3 reviewer cursors, springs at 0.5s / 1.7s / 2.9s"
+    <section data-layer="Hero"
+      data-annotate="hero: the name is ~6k particles; they repel within 110px and spring home"
       className="relative flex min-h-svh flex-col overflow-hidden bg-background transition-colors duration-300"
     >
-      {/* Top bar */}
-      <header className="shell flex items-center justify-between gap-4 pt-5 sm:pt-7 relative z-30">
-        <a href="#top" className="font-display text-[19px] font-semibold tracking-[-0.03em] text-primary whitespace-nowrap">
-          Akhil Nishtala
-        </a>
+      {/* Soft signal glow behind the name */}
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[58%] h-[46vw] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[120px]" />
 
-        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
-          <div className="hidden md:flex items-center gap-1 mr-2 text-[14px] font-medium text-secondary">
-            <a href="#work" className="px-3 py-2 rounded-lg hover:text-primary hover:bg-card transition-colors">Work</a>
-            <a href="#arcade" className="px-3 py-2 rounded-lg hover:text-primary hover:bg-card transition-colors">Play</a>
-            <a href="#experience" className="px-3 py-2 rounded-lg hover:text-primary hover:bg-card transition-colors">Experience</a>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg hover:text-primary hover:bg-card transition-colors">LinkedIn</a>
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg hover:text-primary hover:bg-card transition-colors">CV</a>
-          </div>
-          <button
-            onClick={toggleHurry}
-            className="h-10 px-2.5 md:px-3 rounded-lg inline-flex items-center gap-2 text-[14px] font-medium text-primary hover:bg-card transition-colors"
-            aria-label="In a hurry? Show the 60-second version"
-          >
-            <FiClock size={16} aria-hidden="true" />
-            <span className="hidden lg:inline">In a hurry?</span>
-          </button>
-          <button
-            onClick={toggleGlasses}
-            aria-pressed={glasses}
-            className={`h-10 px-2.5 md:px-3 rounded-lg inline-flex items-center gap-2 text-[14px] font-medium transition-colors ${
-              glasses ? 'bg-spec text-black' : 'text-primary hover:bg-card'
-            }`}
-            aria-label={glasses ? 'Take off glasses: hide design specs' : 'Wear glasses: show design specs'}
-          >
-            <GlassesIcon />
-            <span className="hidden md:inline">{glasses ? 'Take off glasses' : 'Wear glasses'}</span>
-          </button>
-          <button
-            onClick={toggleTheme}
-            className="h-10 w-10 rounded-lg flex items-center justify-center text-primary hover:bg-card transition-colors"
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {theme === 'dark' ? <FiSun size={17} /> : <FiMoon size={17} />}
-          </button>
-          <a
-            href={EMAIL}
-            className="hidden sm:flex h-10 px-5 rounded-lg bg-primary text-background text-[14px] font-semibold items-center whitespace-nowrap hover:opacity-85 transition-opacity"
-          >
-            Get in touch
+      {/* Top bar, pinned */}
+      <header
+        className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-300 ${
+          scrolled ? 'bg-background/70 backdrop-blur-xl border-line' : 'bg-transparent border-transparent'
+        }`}
+      >
+        <div className="shell flex h-16 items-center justify-between gap-4">
+          <a href="#top" className="inline-flex items-center gap-2.5 text-[15px] font-medium text-primary whitespace-nowrap">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-accent font-mono text-[11px] font-semibold tracking-normal text-accent-ink">AN</span>
+            Akhil Nishtala
           </a>
-        </nav>
+
+          <nav aria-label="Main" className="hidden md:flex items-center gap-7 font-mono text-[12px] uppercase tracking-[0.06em] text-secondary">
+            {NAV.map((item) => (
+              <a key={item.href} href={item.href} className="relative py-2 hover:text-primary transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform hover:after:scale-x-100">
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1">
+            <button onClick={toggleHurry} className={iconButton} aria-label="In a hurry? Show the 60-second version" data-cursor="60-second version">
+              <FiClock size={16} aria-hidden="true" />
+            </button>
+            <button
+              onClick={toggleGlasses}
+              aria-pressed={glasses}
+              data-cursor={glasses ? 'Hide specs' : 'Show specs'}
+              className={`${iconButton} ${glasses ? '!bg-spec !text-black' : ''}`}
+              aria-label={glasses ? 'Take off glasses: hide design specs' : 'Wear glasses: show design specs'}
+            >
+              <GlassesIcon />
+            </button>
+            <button onClick={toggleTheme} className={iconButton} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} data-cursor={theme === 'dark' ? 'Lights on' : 'Lights off'}>
+              {theme === 'dark' ? <FiSun size={16} /> : <FiMoon size={16} />}
+            </button>
+            <Magnetic className="hidden sm:inline-block ml-2">
+              <a href={EMAIL} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-accent px-4 text-[14px] font-medium text-accent-ink whitespace-nowrap">
+                Let&rsquo;s talk <FiArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </Magnetic>
+          </div>
+        </div>
       </header>
 
       {/* Main */}
-      <div id="top" className="shell relative z-20 flex-1 grid grid-cols-1 lg:grid-cols-12 items-end lg:items-center gap-x-8 gap-y-8 pt-10 pb-10 lg:pt-6 lg:pb-14">
-        <div className="lg:col-span-7 xl:col-span-7">
-          {company && (
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 text-[13.5px] font-semibold text-white">
-              Hi {company} team, this one’s for you.
-            </p>
-          )}
-          <h1 data-spec="Display" className="display text-primary text-[clamp(3.5rem,17vw,6.5rem)] lg:text-[clamp(5.5rem,8.6vw,9rem)]">
-            {/* What people search for, said plainly above the joke */}
-            <span className="block mb-5 text-[15px] sm:text-[16px] font-medium leading-snug tracking-[-0.03em] text-secondary">
-              Akhil Nishtala · Freelance Product &amp; UI/UX Designer
+      <div id="top" className="shell relative z-20 flex flex-1 flex-col justify-center sm:justify-end pt-24 sm:pt-28 pb-10 sm:pb-14">
+        {/* Readout row */}
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          <p className="mono-label">Portfolio — 2026</p>
+          <p className="mono-label hidden sm:block">Hyderabad, IN · {time} IST</p>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 font-mono text-[11.5px] uppercase tracking-[0.04em] text-primary">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-75 motion-safe:animate-ping"></span>
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
             </span>
-            Seriously
-            <br />
-            a good
-            <br />
-            designer.
+            Available for freelance
+          </p>
+        </div>
+
+        {company && (
+          <p className="mt-6 self-start rounded-full bg-accent px-3.5 py-1.5 text-[13.5px] font-medium text-accent-ink">
+            Hi {company} team, this one&rsquo;s for you.
+          </p>
+        )}
+
+        {/* The name, in particles */}
+        <div className="relative mt-8 sm:mt-10">
+          <ParticleName text={shown} sizeText={NAME} onCount={setCount} />
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <label
+              data-cursor="Type anything"
+              className={`group inline-flex h-11 items-center gap-3 rounded-full border pl-4 pr-1.5 transition-colors ${
+                focused ? 'border-accent bg-card' : 'border-line hover:border-secondary'
+              }`}
+            >
+              <span className="mono-label whitespace-nowrap">Your name here →</span>
+              <input
+                ref={input}
+                value={typed}
+                maxLength={14}
+                spellCheck={false}
+                autoComplete="off"
+                onChange={(event) => {
+                  setTyped(event.target.value);
+                  if (/^hire( me)?$/i.test(event.target.value.trim())) window.dispatchEvent(new Event('secret:hire'));
+                }}
+                onFocus={() => setFocused(true)}
+                onBlur={() => setFocused(false)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape' || event.key === 'Enter') event.currentTarget.blur();
+                }}
+                placeholder="type anything"
+                aria-label="Type a word and the particles will spell it"
+                className="h-8 w-[9.5rem] rounded-full bg-transparent px-2 text-[15px] font-medium text-primary placeholder:text-secondary/60 focus:outline-none"
+              />
+              {typed && (
+                <button
+                  type="button"
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => setTyped('')}
+                  className="h-8 rounded-full bg-accent px-3 font-mono text-[11px] uppercase text-accent-ink"
+                >
+                  Reset
+                </button>
+              )}
+            </label>
+            <p className="mono-label hidden md:block" aria-hidden="true">
+              ↖ Move through it · click to scatter
+            </p>
+            {count > 0 && (
+              <p className="mono-label ml-auto hidden sm:block tabular-nums" aria-hidden="true">
+                Set in {count.toLocaleString('en-IN')} particles
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Statement and actions */}
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-8 border-t border-line pt-8">
+          <h1 data-spec="Display" className="lg:col-span-7 text-[clamp(1.6rem,2.7vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.035em] max-w-[24ch]">
+            <span className="sr-only">Akhil Nishtala, </span>
+            Freelance product &amp; UI/UX designer, making AI, Web3 and SaaS products feel{' '}
+            <SwapWord words={OUTCOMES} className="accent-serif text-[1.12em] leading-none text-accent" />
           </h1>
 
-          {/* Who he is and what he designs, in one sentence */}
-          <p className="mt-6 lg:mt-8 max-w-[30rem] text-[16px] sm:text-[17px] leading-[1.6] text-secondary">
-            <span className="text-primary font-medium">Akhil Nishtala</span> designs{' '}
-            <span className="text-primary font-medium">AI, Web3 and 0→1 products</span>, from the first messy research
-            to the last pixel of handoff, with the numbers to show for it.
-          </p>
-
-          {/* Where he is right now */}
-          <ul className="mt-5 flex flex-wrap gap-2 text-[13.5px] font-medium text-primary">
-            <li className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5">
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 motion-safe:animate-ping"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-              </span>
-              Designing at Flyingduck
-            </li>
-            <li className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5">Hyderabad, India · working globally</li>
-            <li className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5">Open to freelance</li>
-          </ul>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#work"
-              className="h-12 px-6 rounded-xl bg-primary text-background text-[15px] font-semibold inline-flex items-center gap-2 hover:opacity-85 transition-opacity"
-            >
-              See the work <FiArrowDown size={16} aria-hidden="true" />
-            </a>
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="h-12 px-6 rounded-xl border border-line text-primary text-[15px] font-semibold inline-flex items-center hover:bg-card transition-colors"
-            >
-              Download CV
-            </a>
-            <GlassesNote className="ml-1">the CV is one page. promise.</GlassesNote>
-          </div>
-        </div>
-
-        {/* Portrait, shown as the selected layer */}
-        <div className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[540px]">
-            <div className="relative border-[1.5px] border-accent">
-              <Handle className="-top-1.5 -left-1.5" />
-              <Handle className="-top-1.5 -right-1.5" />
-              <Handle className="-bottom-1.5 -left-1.5" />
-              <Handle className="-bottom-1.5 -right-1.5" />
-              <img
-                src={portrait}
-                alt="3D portrait of Akhil, grinning, in a white hoodie"
-                className="block w-full aspect-square object-cover object-top"
-              />
-            </div>
-
-            {/* Role tag, where a design tool would show the layer size */}
-            <div className="absolute left-1/2 -translate-x-1/2 -bottom-9 h-7 overflow-hidden rounded-md bg-accent px-3 min-w-[150px] flex items-center justify-center">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={roleIndex}
-                  initial={reduceMotion ? false : { y: 14, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={reduceMotion ? { opacity: 0 } : { y: -14, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: 'easeInOut' }}
-                  className="text-[12.5px] font-semibold text-white whitespace-nowrap"
+          <div className="lg:col-span-5 flex flex-col justify-between gap-7">
+            <p className="text-[15.5px] leading-relaxed text-secondary max-w-[38ch]">
+              From the first messy research to the last pixel of handoff, with the numbers to show for it. Currently designing at Flyingduck.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Magnetic>
+                <a
+                  href="#work"
+                  data-cursor="Nine case studies"
+                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary pl-6 pr-5 text-[15px] font-medium text-background"
                 >
-                  {ROLES[roleIndex]}
-                </motion.span>
-              </AnimatePresence>
+                  See the work <FiArrowDown size={16} aria-hidden="true" className="transition-transform group-hover:translate-y-0.5" />
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="One page, promise"
+                  className="inline-flex h-12 items-center gap-1.5 rounded-full border border-line px-6 text-[15px] font-medium text-primary hover:bg-card transition-colors"
+                >
+                  CV <FiArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </Magnetic>
+              <GlassesNote className="ml-1">the CV is one page. promise.</GlassesNote>
             </div>
-
-            {/* Small screens: just the closing comment, pinned to the portrait */}
-            <ReviewCursor
-              name={lastReviewer.name}
-              comment={lastReviewer.comment}
-              color={lastReviewer.color}
-              from={{ x: -60, y: 60 }}
-              delay={0.6}
-              className="lg:hidden absolute -left-1 top-[54%]"
-            />
           </div>
         </div>
-
-        {/* Large screens: reviewers arrive one by one */}
-        {reviewers.map((reviewer) => (
-          <ReviewCursor
-            key={reviewer.name}
-            name={reviewer.name}
-            comment={reviewer.comment}
-            color={reviewer.color}
-            from={reviewer.from}
-            delay={reviewer.delay}
-            className={`hidden lg:block absolute ${reviewer.position}`}
-          />
-        ))}
       </div>
     </section>
   );

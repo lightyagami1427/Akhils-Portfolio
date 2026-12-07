@@ -371,7 +371,7 @@ const Options = ({ items, criteria, scores, note, brand = { bg: PLANCK_BG, accen
               <p className="text-[16px] font-semibold">
                 {option.key}. {option.name}
               </p>
-              {option.chosen && <Mono className="rounded bg-accent px-1.5 py-0.5 text-white">Chosen</Mono>}
+              {option.chosen && <Mono className="rounded bg-accent px-1.5 py-0.5 text-accent-ink">Chosen</Mono>}
             </div>
             <ul className="mt-3 flex flex-col gap-1.5 text-[14px] leading-snug">
               {option.pros.map((pro) => (

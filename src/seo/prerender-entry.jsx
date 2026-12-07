@@ -29,7 +29,7 @@ const Home = () => (
         <a href="/#work">Work</a> <a href="/#experience">Experience</a> <a href="/#contact">Contact</a>
       </nav>
     </header>
-    <h1>{PERSON.name} · Freelance Product &amp; UI/UX Designer. Seriously a good designer.</h1>
+    <h1>{PERSON.name}, freelance product &amp; UI/UX designer, making AI, Web3 and SaaS products feel obvious</h1>
     <p>
       {PERSON.name} designs AI, Web3 and 0→1 products, from the first messy research to the last pixel of handoff,
       with the numbers to show for it. Based in Hyderabad, India, working globally. Open to freelance.

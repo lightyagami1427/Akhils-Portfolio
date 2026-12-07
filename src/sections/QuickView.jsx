@@ -49,7 +49,7 @@ const QuickView = ({ theme, toggleTheme, exit }) => (
       </header>
 
       <div className="pt-10 sm:pt-14">
-        <h1 className="display text-[clamp(3.25rem,10vw,6.5rem)]">Akhil Nishtala</h1>
+        <h1 className="display text-[clamp(2.75rem,6vw,4.75rem)]">Akhil Nishtala</h1>
         <p className="mt-4 text-[20px] sm:text-[24px] leading-snug font-medium max-w-[40rem]">
           Product designer for AI, Web3 and 0→1 products. Research to handoff, with the numbers to show for it.
         </p>
@@ -129,7 +129,7 @@ const QuickView = ({ theme, toggleTheme, exit }) => (
       </Block>
 
       <div className="mt-14 rounded-2xl bg-primary text-background p-6 sm:p-10">
-        <p className="heading text-[clamp(2rem,5vw,3.25rem)] max-w-[18ch]">That was 60 seconds. Worth a call?</p>
+        <p className="heading text-[clamp(1.85rem,3.4vw,2.75rem)] max-w-[18ch]">That was 60 seconds. Worth a call?</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={EMAIL} className="h-12 px-6 rounded-xl bg-background text-primary text-[15px] font-semibold inline-flex items-center hover:opacity-85 transition-opacity">
             Email Akhil

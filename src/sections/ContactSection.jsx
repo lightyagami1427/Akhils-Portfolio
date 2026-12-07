@@ -105,7 +105,7 @@ const Layers = ({ title, items }) => (
             <a
               href={item.href}
               {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15.5px] font-medium hover:bg-accent hover:text-white transition-colors"
+              className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15.5px] font-medium hover:bg-accent hover:text-accent-ink transition-colors"
             >
               {item.icon ? (
                 <img src={item.icon} alt="" className={`h-[18px] w-[18px] shrink-0 object-contain ${item.invertInDark ? 'dark:invert group-hover:invert' : ''}`} />
@@ -159,7 +159,7 @@ const ContactSection = () => {
   };
 
   return (
-    <footer
+    <footer data-layer="Contact"
       id="contact"
       data-annotate="footer: the last frame, ready for handoff"
       className="bg-background text-primary border-t border-dashed border-line transition-colors duration-300"
@@ -191,10 +191,10 @@ const ContactSection = () => {
               Available for new projects
             </p>
 
-            <h2 data-spec="Display" className="display mt-6 text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.02]">
+            <h2 data-spec="Display" className="display mt-6 text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.04]">
               Say anything <br className="hidden sm:inline" />
               except &ldquo;we&rsquo;ll get <br className="hidden sm:inline" />
-              back to you.&rdquo;
+              back to <span className="accent-serif text-[1.1em]">you.&rdquo;</span>
             </h2>
 
             {/* Email, copyable in one click */}
@@ -217,7 +217,8 @@ const ContactSection = () => {
               </button>
               <a
                 href={`mailto:${EMAIL}`}
-                className="h-14 sm:h-16 px-7 rounded-xl bg-accent text-white text-[16px] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                data-cursor="Opens your mail app"
+                className="h-14 sm:h-16 px-7 rounded-full bg-accent text-accent-ink text-[16px] font-medium inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
               >
                 Write an email <FiArrowUpRight size={17} aria-hidden="true" />
               </a>

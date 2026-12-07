@@ -87,7 +87,7 @@ const ClientSpeak = () => {
 
   const optionStyle = (option) => {
     if (!answered) return 'border-line hover:bg-card';
-    if (option === question.answer) return 'border-accent bg-accent text-white';
+    if (option === question.answer) return 'border-accent bg-accent text-accent-ink';
     if (option === picked) return 'border-stamp text-stamp line-through';
     return 'border-line opacity-50';
   };
