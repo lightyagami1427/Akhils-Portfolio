@@ -1,4 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { flushSync } from 'react-dom';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import HeroSection from './sections/HeroSection';
 import WorkSection from './sections/WorkSection';
@@ -29,21 +30,23 @@ const QuickView = lazy(() => import('./sections/QuickView'));
 
 function App() {
   useSmoothScroll();
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') || 'dark';
-    }
-    return 'dark';
-  });
+  // Theme: the visitor's own pick if they've made one, otherwise their device setting
+  const systemDark = () => typeof window === 'undefined' || window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const [choice, setChoice] = useState(() => (typeof window === 'undefined' ? null : localStorage.getItem('theme-choice')));
+  const [system, setSystem] = useState(() => (systemDark() ? 'dark' : 'light'));
+  const theme = choice || system;
+
+  // Follow the device live (e.g. it switches to dark at sunset), until they pick
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => setSystem(query.matches ? 'dark' : 'light');
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
-    const root = window.document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('theme', theme);
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a0a0b' : '#f3f3ef');
   }, [theme]);
 
   // Path routing: /work/planck opens a case study, / is the home page (#work etc. are its sections)
@@ -122,8 +125,33 @@ function App() {
 
   const toggleGlasses = () => setGlasses((previous) => !previous);
 
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  // Switching theme: the new one grows out of the button as a circle
+  const toggleTheme = (event) => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('theme-choice', next);
+    const root = document.documentElement;
+    const apply = () => {
+      root.classList.toggle('dark', next === 'dark');
+      flushSync(() => setChoice(next));
+    };
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || still) {
+      apply();
+      return;
+    }
+    const box = event?.currentTarget?.getBoundingClientRect?.();
+    const x = box ? box.left + box.width / 2 : window.innerWidth / 2;
+    const y = box ? box.top + box.height / 2 : 0;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.classList.add('theme-switching'); // freeze colour transitions so the snapshot is clean
+    const transition = document.startViewTransition(apply);
+    transition.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    });
+    transition.finished.finally(() => root.classList.remove('theme-switching'));
   };
 
   return (
@@ -131,7 +159,7 @@ function App() {
       {/* Vercel Analytics: page views, only counted once the site is deployed on Vercel */}
       <Analytics />
       <CursorLabel />
-      {loading && <Preloader onDone={finishLoading} />}
+      {loading && <Preloader onDone={finishLoading} theme={theme} themeSource={choice ? 'choice' : 'system'} />}
       <PixelSparks />
       {!glasses && <RemixPanel />}
       <PresenceLayer view={study ? `case-${study.slug}` : hurry ? 'quick' : 'home'} raised={glasses} />

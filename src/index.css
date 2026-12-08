@@ -361,3 +361,15 @@ html.remixing :is(h1, h2, h3, .heading, .display, .remix-type) {
   color: var(--color-accent);
   -webkit-text-stroke-color: var(--color-accent);
 }
+
+/* ---------- Theme switch: circular reveal (View Transitions) ---------- */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

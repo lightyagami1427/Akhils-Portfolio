@@ -4,7 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/src/assets/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ededeb" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <!-- Pick the theme before anything paints: the visitor's own choice, else their device setting -->
+    <script>
+      (function () {
+        try {
+          var choice = localStorage.getItem('theme-choice');
+          var dark = choice ? choice === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0a0a0b' : '#f3f3ef');
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <meta name="author" content="Akhil Nishtala" />
     <meta name="google-site-verification" content="eJq-JWrHv75EU3o6U7ZTl9CtmZrIppH_qp7D5wH1BsY" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
